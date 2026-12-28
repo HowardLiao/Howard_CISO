@@ -1,22 +1,17 @@
 User-agent: *
-Allow: /
+Disallow: /
 
 User-agent: Googlebot
-Allow: /
+Disallow: /
 
 User-agent: Bingbot
-Allow: /
+Disallow: /
 
 User-agent: GPTBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
+Disallow: /
 
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
-User-agent: Applebot-Extended
-Allow: /
-
-Sitemap: https://howardliao.github.io/Howard_CISO/sitemap.xml
+User-agent: CCBot
+Disallow: /
