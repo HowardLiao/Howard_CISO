@@ -1,7 +1,7 @@
 target_file = "/Users/howardliao/Desktop/Howard/Howard_CISO/index.html"
 
 with open(target_file, "r", encoding="utf-8") as f:
-    html = f.read()
+    html = f.read
 
 # Add a PPTX download button into the Trilingual Resume Download Banner
 old_btn_group = '<div class="flex flex-wrap items-center justify-center gap-2.5 text-xs font-semibold">'

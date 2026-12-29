@@ -3,7 +3,7 @@ import re
 file_path = "/Users/howardliao/Desktop/Howard/Howard_CISO/index.html"
 
 with open(file_path, "r", encoding="utf-8") as f:
-    html = f.read()
+    html = f.read
 
 # Let's define the icon mapping for Value Pillars, Competency Domains, Experience, Certs, Edu, Speaking
 # Update the JS render functions inside index.html
@@ -190,7 +190,7 @@ new_render_js = """
 
 # Replace in update_local_pwa.py and rebuild
 with open("/Users/howardliao/Desktop/Howard/Howard_CISO/update_local_pwa.py", "r", encoding="utf-8") as f:
-    orig_script = f.read()
+    orig_script = f.read
 
 # Replace the render block
 old_start = orig_script.find("// Update Profile Paragraphs")

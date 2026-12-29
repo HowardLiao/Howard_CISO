@@ -22,12 +22,12 @@ An executive Progressive Web App (PWA) portfolio and high-availability interacti
    - **27+ Years** Enterprise IT Leadership (15+ Years Cybersecurity)
 4. **🏢 Complete Career Milestones (2002 – Present)**:
    - Vice President / Group Cybersecurity & Digital Transformation Lead (2025 – Present)
-   - IT Director @ Longzhong Network (GameSparcs) (2022 – 2025)
-   - IT Director @ Hongen Technology (2018 – 2022)
-   - IT Manager @ HyWeb Technology (2014 – 2018)
-   - IT Manager / Digital Transformation Lead @ Kuang Nan Group (2011 – 2014)
-   - IT Manager @ Borland Taiwan (2008 – 2011)
-   - IT Manager @ Sybase Asia-Pacific (2002 – 2008)
+   - IT Director @ Listed Online Platform Group (線上遊戲平台集團) (2022 – 2025)
+   - IT Director @ Electronics Manufacturing Group Technology (2018 – 2022)
+   - IT Manager @ Enterprise Software Company (2014 – 2018)
+   - IT Manager / Digital Transformation Lead @ Electronics Manufacturing Group Group (2011 – 2014)
+   - IT Manager @ 美商企業軟體公司 Taiwan (2008 – 2011)
+   - IT Manager @ 美商資料庫軟體公司 Asia-Pacific (2002 – 2008)
 5. **📜 Certifications & Academic Education**:
    - ISO 27001 Lead Auditor, ISO/IEC 42001 AI Governance Lead Auditor, PMP, CSM, OCP, OCA, ESG Planner.
    - Ph.D. in Information Technology Management, M.S. in Information Science, B.S. in Computer Science.
@@ -38,7 +38,7 @@ An executive Progressive Web App (PWA) portfolio and high-availability interacti
    - Google Cloud Official Customer Success Story (APAC Video)
    - Springer SCI Journal Paper Publication (*Multimedia Tools and Applications*, DOI: 10.1007/s11042-012-1190-1)
    - CIO Taiwan & iThome Feature Reports
-   - Cancer NoNo Foundation (CSR Board Member & CIO)
+   - Public Welfare Foundation (CSR Board Member & CIO)
 7. **✉️ 1-Click C-Level Executive Cover Letter & 📄 Word Resume (.docx) Download**.
 
 ---

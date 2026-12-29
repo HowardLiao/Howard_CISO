@@ -19,8 +19,8 @@ COLOR_MUTED = RGBColor(100, 116, 139)     # #64748B Subtitle/Meta Gray
 COLOR_LINK = RGBColor(37, 99, 235)        # #2563EB Blue Link
 FONT_FAMILY = 'Arial'
 
-def create_base_doc():
-    doc = Document()
+def create_base_doc:
+    doc = Document
     for section in doc.sections:
         section.top_margin = Inches(0.7)
         section.bottom_margin = Inches(0.7)
@@ -36,19 +36,19 @@ def set_run_font(run, name=FONT_FAMILY, size=Pt(10), bold=False, italic=False, c
     run.font.bold = bold
     run.font.italic = italic
     run.font.color.rgb = color
-    rPr = run._r.get_or_add_rPr()
+    rPr = run._r.get_or_add_rPr
     rFonts = parse_xml(f'<w:rFonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:ascii="{name}" w:hAnsi="{name}" w:eastAsia="{east_asia}" w:cs="{name}"/>')
     rPr.append(rFonts)
 
 def add_heading_1(doc, text, space_before=14, space_after=4, east_asia="Microsoft JhengHei"):
-    p = doc.add_paragraph()
+    p = doc.add_paragraph
     p.paragraph_format.space_before = Pt(space_before)
     p.paragraph_format.space_after = Pt(space_after)
     p.paragraph_format.keep_with_next = True
     run = p.add_run(text)
     set_run_font(run, size=Pt(13), bold=True, color=COLOR_PRIMARY, east_asia=east_asia)
     
-    pPr = p._p.get_or_add_pPr()
+    pPr = p._p.get_or_add_pPr
     pBdr = parse_xml(
         '<w:pBdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
         '<w:bottom w:val="single" w:sz="12" w:space="3" w:color="1E3A8A"/>'
@@ -58,7 +58,7 @@ def add_heading_1(doc, text, space_before=14, space_after=4, east_asia="Microsof
     return p
 
 def add_subheading(doc, text, space_before=8, space_after=2, color=COLOR_SECONDARY, size=Pt(10.5), east_asia="Microsoft JhengHei"):
-    p = doc.add_paragraph()
+    p = doc.add_paragraph
     p.paragraph_format.space_before = Pt(space_before)
     p.paragraph_format.space_after = Pt(space_after)
     p.paragraph_format.keep_with_next = True
@@ -67,7 +67,7 @@ def add_subheading(doc, text, space_before=8, space_after=2, color=COLOR_SECONDA
     return p
 
 def add_body_p(doc, text, space_before=0, space_after=4, line_spacing=1.15, east_asia="Microsoft JhengHei"):
-    p = doc.add_paragraph()
+    p = doc.add_paragraph
     p.paragraph_format.space_before = Pt(space_before)
     p.paragraph_format.space_after = Pt(space_after)
     p.paragraph_format.line_spacing = line_spacing
@@ -113,7 +113,7 @@ def add_header(doc, name_text, title_text, subtitle_text, contact_text1, contact
     cell_right.vertical_alignment = WD_ALIGN_VERTICAL.TOP
 
     for cell in [cell_left, cell_right]:
-        tcPr = cell._tc.get_or_add_tcPr()
+        tcPr = cell._tc.get_or_add_tcPr
         tcBorders = parse_xml(
             '<w:tcBorders xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
             '<w:top w:val="none"/>'
@@ -128,7 +128,7 @@ def add_header(doc, name_text, title_text, subtitle_text, contact_text1, contact
     p_photo.paragraph_format.space_before = Pt(0)
     p_photo.paragraph_format.space_after = Pt(0)
     if os.path.exists(photo_path):
-        run_photo = p_photo.add_run()
+        run_photo = p_photo.add_run
         run_photo.add_picture(photo_path, width=Inches(1.35))
 
     p_name = cell_right.paragraphs[0]
@@ -137,31 +137,31 @@ def add_header(doc, name_text, title_text, subtitle_text, contact_text1, contact
     run_name = p_name.add_run(name_text)
     set_run_font(run_name, size=Pt(19), bold=True, color=COLOR_PRIMARY, east_asia=east_asia)
 
-    p_title = cell_right.add_paragraph()
+    p_title = cell_right.add_paragraph
     p_title.paragraph_format.space_before = Pt(0)
     p_title.paragraph_format.space_after = Pt(1)
     run_t1 = p_title.add_run(title_text)
     set_run_font(run_t1, size=Pt(11), bold=True, color=COLOR_SECONDARY, east_asia=east_asia)
 
-    p_sub = cell_right.add_paragraph()
+    p_sub = cell_right.add_paragraph
     p_sub.paragraph_format.space_before = Pt(0)
     p_sub.paragraph_format.space_after = Pt(4)
     run_t2 = p_sub.add_run(subtitle_text)
     set_run_font(run_t2, size=Pt(10), bold=True, color=COLOR_SLATE, east_asia=east_asia)
 
-    p_c1 = cell_right.add_paragraph()
+    p_c1 = cell_right.add_paragraph
     p_c1.paragraph_format.space_before = Pt(0)
     p_c1.paragraph_format.space_after = Pt(1)
     r_loc = p_c1.add_run(contact_text1)
     set_run_font(r_loc, size=Pt(9), color=COLOR_SLATE, east_asia=east_asia)
 
-    p_c2 = cell_right.add_paragraph()
+    p_c2 = cell_right.add_paragraph
     p_c2.paragraph_format.space_before = Pt(0)
     p_c2.paragraph_format.space_after = Pt(0)
     r_c2 = p_c2.add_run(contact_text2)
     set_run_font(r_c2, size=Pt(9), color=COLOR_SLATE, east_asia=east_asia)
 
-    p_sep = doc.add_paragraph()
+    p_sep = doc.add_paragraph
     p_sep.paragraph_format.space_before = Pt(6)
     p_sep.paragraph_format.space_after = Pt(0)
 
@@ -169,7 +169,7 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
     if labels is None:
         labels = {"scope": "Leadership Scope", "ach": "Selected Achievements & Impact", "ctx": "Additional Context", "leaving": "Reason for Leaving"}
     
-    p_r = doc.add_paragraph()
+    p_r = doc.add_paragraph
     p_r.paragraph_format.space_before = Pt(10)
     p_r.paragraph_format.space_after = Pt(1)
     p_r.paragraph_format.keep_with_next = True
@@ -177,14 +177,14 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
     set_run_font(r1, size=Pt(11.5), bold=True, color=COLOR_PRIMARY, east_asia=east_asia)
     
     if group_note:
-        p_cn = doc.add_paragraph()
+        p_cn = doc.add_paragraph
         p_cn.paragraph_format.space_before = Pt(0)
         p_cn.paragraph_format.space_after = Pt(1)
         p_cn.paragraph_format.keep_with_next = True
         rcn = p_cn.add_run(group_note)
         set_run_font(rcn, size=Pt(9.5), color=COLOR_SLATE, east_asia=east_asia)
         
-    p_m = doc.add_paragraph()
+    p_m = doc.add_paragraph
     p_m.paragraph_format.space_before = Pt(0)
     p_m.paragraph_format.space_after = Pt(2)
     p_m.paragraph_format.keep_with_next = True
@@ -192,7 +192,7 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
     set_run_font(rm, size=Pt(9.5), bold=True, color=COLOR_SECONDARY, east_asia=east_asia)
     
     if desc:
-        p_sd = doc.add_paragraph()
+        p_sd = doc.add_paragraph
         p_sd.paragraph_format.space_before = Pt(2)
         p_sd.paragraph_format.space_after = Pt(3)
         p_sd.paragraph_format.keep_with_next = True
@@ -200,7 +200,7 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
         set_run_font(rsd, size=Pt(9.5), italic=True, color=COLOR_TEXT, east_asia=east_asia)
         
     if scopes:
-        p_sh = doc.add_paragraph()
+        p_sh = doc.add_paragraph
         p_sh.paragraph_format.space_before = Pt(3)
         p_sh.paragraph_format.space_after = Pt(1)
         p_sh.paragraph_format.keep_with_next = True
@@ -210,7 +210,7 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
             add_bullet(doc, s, space_after=1.5, bold_prefix_colon=False, east_asia=east_asia)
             
     if achs:
-        p_ah = doc.add_paragraph()
+        p_ah = doc.add_paragraph
         p_ah.paragraph_format.space_before = Pt(3)
         p_ah.paragraph_format.space_after = Pt(1)
         p_ah.paragraph_format.keep_with_next = True
@@ -220,7 +220,7 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
             add_bullet(doc, a, space_after=2, bold_prefix_colon=False, east_asia=east_asia)
             
     if add_ctx:
-        p_ch = doc.add_paragraph()
+        p_ch = doc.add_paragraph
         p_ch.paragraph_format.space_before = Pt(3)
         p_ch.paragraph_format.space_after = Pt(1)
         p_ch.paragraph_format.keep_with_next = True
@@ -229,27 +229,27 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
         add_body_p(doc, add_ctx, space_after=3, east_asia=east_asia)
         
     if leaving:
-        p_lh = doc.add_paragraph()
+        p_lh = doc.add_paragraph
         p_lh.paragraph_format.space_before = Pt(3)
         p_lh.paragraph_format.space_after = Pt(1)
         p_lh.paragraph_format.keep_with_next = True
         rlh = p_lh.add_run(labels["leaving"])
         set_run_font(rlh, size=Pt(9.5), bold=True, color=COLOR_SLATE, east_asia=east_asia)
-        p_l = doc.add_paragraph()
+        p_l = doc.add_paragraph
         p_l.paragraph_format.space_before = Pt(0)
         p_l.paragraph_format.space_after = Pt(4)
         rl = p_l.add_run(leaving)
         set_run_font(rl, size=Pt(9), italic=True, color=COLOR_MUTED, east_asia=east_asia)
 
 def add_media_entry(doc, title, org_date, desc, url=None, image_filename=None, img_width=Inches(3.2), east_asia="Microsoft JhengHei", url_label="🔗 Verified Source / DOI / URL: "):
-    p_t = doc.add_paragraph()
+    p_t = doc.add_paragraph
     p_t.paragraph_format.space_before = Pt(7)
     p_t.paragraph_format.space_after = Pt(1)
     p_t.paragraph_format.keep_with_next = True
     r_t = p_t.add_run(title)
     set_run_font(r_t, size=Pt(10.5), bold=True, color=COLOR_PRIMARY, east_asia=east_asia)
     
-    p_meta = doc.add_paragraph()
+    p_meta = doc.add_paragraph
     p_meta.paragraph_format.space_before = Pt(0)
     p_meta.paragraph_format.space_after = Pt(2)
     p_meta.paragraph_format.keep_with_next = True
@@ -257,7 +257,7 @@ def add_media_entry(doc, title, org_date, desc, url=None, image_filename=None, i
     set_run_font(r_m, size=Pt(9), bold=True, color=COLOR_SECONDARY, east_asia=east_asia)
     
     if desc:
-        p_d = doc.add_paragraph()
+        p_d = doc.add_paragraph
         p_d.paragraph_format.space_before = Pt(0)
         p_d.paragraph_format.space_after = Pt(2)
         p_d.paragraph_format.line_spacing = 1.15
@@ -265,7 +265,7 @@ def add_media_entry(doc, title, org_date, desc, url=None, image_filename=None, i
         set_run_font(r_d, size=Pt(9.5), color=COLOR_TEXT, east_asia=east_asia)
         
     if url:
-        p_u = doc.add_paragraph()
+        p_u = doc.add_paragraph
         p_u.paragraph_format.space_before = Pt(0)
         p_u.paragraph_format.space_after = Pt(3)
         p_u.paragraph_format.keep_with_next = True
@@ -277,11 +277,11 @@ def add_media_entry(doc, title, org_date, desc, url=None, image_filename=None, i
     if image_filename:
         img_path = os.path.join(asset_dir, image_filename)
         if os.path.exists(img_path):
-            p_img = doc.add_paragraph()
+            p_img = doc.add_paragraph
             p_img.paragraph_format.space_before = Pt(2)
             p_img.paragraph_format.space_after = Pt(5)
             p_img.paragraph_format.keep_with_next = True
-            r_img = p_img.add_run()
+            r_img = p_img.add_run
             r_img.add_picture(img_path, width=img_width)
 
 print("Helper functions configured.")

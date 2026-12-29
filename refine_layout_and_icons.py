@@ -3,7 +3,7 @@ import re
 target_file = "/Users/howardliao/Desktop/Howard/Howard_CISO/index.html"
 
 with open(target_file, "r", encoding="utf-8") as f:
-    html = f.read()
+    html = f.read
 
 # 1. Adjust main top padding to prevent sticky header from overlapping hero
 html = html.replace(
@@ -63,7 +63,7 @@ for old_h, new_h in section_headers_map:
         html = html.replace(old_h, new_h)
 
 # 4. Enhance Competency Domain Titles to include distinct colored icon boxes in the JavaScript renderer
-# In setLang():
+# In setLang:
 # Let's inspect the competency rendering block
 competency_render_code = """
       // Competency Domain Icons & Colors (8 Domains)
@@ -106,7 +106,7 @@ competency_render_code = """
 # Replace the competency rendering block
 html = re.sub(
     r'// Competency Domain Icons Mapping.*?cContainer\.innerHTML = d\.comp\.domains\.map\(.*?\)\.join\(\'\'\);',
-    competency_render_code.strip(),
+    competency_render_code.strip,
     html,
     flags=re.DOTALL
 )

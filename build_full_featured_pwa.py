@@ -4,11 +4,11 @@ target_file = "/Users/howardliao/Desktop/Howard/Howard_CISO/index.html"
 
 # Load the multilingual data from build_index_html.py
 with open("/Users/howardliao/Desktop/Howard/Howard_CISO/build_index_html.py", "r", encoding="utf-8") as f:
-    orig = f.read()
+    orig = f.read
 
 data_idx = orig.find("const DATA = {")
 end_idx = orig.find("    let currentLang = 'en';")
-data_block = orig[data_idx:end_idx].strip()
+data_block = orig[data_idx:end_idx].strip
 
 html_content = f"""<!DOCTYPE html>
 <html lang="en" class="dark">
@@ -167,7 +167,7 @@ html_content = f"""<!DOCTYPE html>
       
       <!-- Brand / Logo with Dynamic Radar Ring -->
       <div class="flex items-center gap-3">
-        <div class="relative group cursor-pointer" onclick="scrollToTop()">
+        <div class="relative group cursor-pointer" onclick="scrollToTop">
           <img src="assets/howard_portrait.jpg" alt="Howard Liao" class="w-10 h-10 rounded-full object-cover ring-2 ring-cyan-500/60 shadow-md">
           <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-obsidian-950 rounded-full animate-ping"></span>
           <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-obsidian-950 rounded-full"></span>
@@ -218,20 +218,16 @@ html_content = f"""<!DOCTYPE html>
         </div>
 
         <!-- Cover Letter Button with Icon -->
-        <button onclick="openCoverLetter()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 transition-all shadow-sm group">
+        <button onclick="openCoverLetter" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 transition-all shadow-sm group">
           <svg class="w-3.5 h-3.5 text-indigo-400 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
           <span data-i18n="btn.coverLetter">Cover Letter</span>
         </button>
 
         <!-- Download Word Resume Button -->
-        <a href="Howard_Liao_CISO_Resume.docx" download="Howard_Liao_CISO_Resume.docx" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-md transition-all hover:scale-105 active:scale-95 group">
-          <svg class="w-3.5 h-3.5 text-white group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-          <span class="hidden md:inline" data-i18n="btn.downloadResume">Download Word (.docx)</span>
-          <span class="md:hidden">.DOCX</span>
-        </a>
+        
 
         <!-- Theme Toggle -->
-        <button onclick="toggleTheme()" class="p-2 rounded-lg bg-obsidian-900 border border-slate-700/60 text-slate-300 hover:text-white transition-colors" title="Toggle Theme">
+        <button onclick="toggleTheme" class="p-2 rounded-lg bg-obsidian-900 border border-slate-700/60 text-slate-300 hover:text-white transition-colors" title="Toggle Theme">
           <span id="theme-icon">🌙</span>
         </button>
       </div>
@@ -321,10 +317,7 @@ html_content = f"""<!DOCTYPE html>
                 <svg class="w-4 h-4 text-red-400 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                 Taiwan (Open to Global Sites)
               </span>
-              <a href="tel:+886975323161" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/50 transition-all">
-                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                +886-975-323161
-              </a>
+              
               <a href="mailto:Liao.Howard@gmail.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/50 transition-all">
                 <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                 Liao.Howard@gmail.com
@@ -350,14 +343,11 @@ html_content = f"""<!DOCTYPE html>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                 Explore Career Milestones
               </a>
-              <button onclick="openCoverLetter()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold border border-slate-700 transition-all flex items-center gap-2" data-i18n="hero.btnLetter">
+              <button onclick="openCoverLetter" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold border border-slate-700 transition-all flex items-center gap-2" data-i18n="hero.btnLetter">
                 <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                 View C-Level Cover Letter
               </button>
-              <a href="Howard_Liao_CISO_Resume.docx" download="Howard_Liao_CISO_Resume.docx" class="px-5 py-2.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 text-sm font-semibold transition-all flex items-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                📥 1-Click .DOCX
-              </a>
+              
             </div>
 
           </div>
@@ -710,25 +700,23 @@ html_content = f"""<!DOCTYPE html>
         <span>✉️</span> Liao.Howard@gmail.com
       </a>
       <span>•</span>
-      <a href="tel:+886975323161" class="hover:text-cyan-400 transition-colors flex items-center gap-1">
-        <span>📱</span> +886-975-323161
-      </a>
+      
     </div>
     <p>© 2026 Howard Liao, Ph.D. (廖倫豪 博士). All rights reserved. Progressive Web App (PWA) Enabled (Local Preview Version).</p>
   </footer>
 
   <!-- LIGHTBOX MODAL -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="closeLightbox()">
-    <div class="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center" onclick="event.stopPropagation()">
-      <button onclick="closeLightbox()" class="absolute -top-12 right-0 text-white text-3xl font-bold hover:text-cyan-400">✕</button>
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="closeLightbox">
+    <div class="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center" onclick="event.stopPropagation">
+      <button onclick="closeLightbox" class="absolute -top-12 right-0 text-white text-3xl font-bold hover:text-cyan-400">✕</button>
       <img id="lightbox-img" src="" alt="Enlarged Evidence" class="max-h-[80vh] w-auto max-w-full rounded-xl shadow-2xl object-contain border border-slate-700">
       <p id="lightbox-caption" class="text-slate-300 text-sm mt-3 text-center"></p>
     </div>
   </div>
 
   <!-- COVER LETTER MODAL -->
-  <div id="letter-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeCoverLetter()">
-    <div class="bg-obsidian-900 border border-slate-700 rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+  <div id="letter-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeCoverLetter">
+    <div class="bg-obsidian-900 border border-slate-700 rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation">
       
       <!-- Modal Header -->
       <div class="p-6 border-b border-slate-800 flex items-center justify-between">
@@ -741,7 +729,7 @@ html_content = f"""<!DOCTYPE html>
             <p class="text-xs text-slate-400" data-i18n="letter.subtitle">Direct Message to Board, CEO & Global CIO</p>
           </div>
         </div>
-        <button onclick="closeCoverLetter()" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
+        <button onclick="closeCoverLetter" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
       </div>
 
       <!-- Modal Body -->
@@ -753,11 +741,11 @@ html_content = f"""<!DOCTYPE html>
       <div class="p-4 border-t border-slate-800 bg-obsidian-950 flex items-center justify-between">
         <span id="copy-toast" class="text-xs font-semibold text-emerald-400 opacity-0 transition-opacity">✓ Copied to clipboard!</span>
         <div class="flex items-center gap-3">
-          <button onclick="copyCoverLetter()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5">
+          <button onclick="copyCoverLetter" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
             Copy Letter
           </button>
-          <button onclick="closeCoverLetter()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-all">
+          <button onclick="closeCoverLetter" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-all">
             Close
           </button>
         </div>
@@ -769,18 +757,18 @@ html_content = f"""<!DOCTYPE html>
   <!-- PWA SCRIPT & APP LOGIC -->
   <script>
     if ('serviceWorker' in navigator) {{
-      window.addEventListener('load', () => {{
+      window.addEventListener('load',  => {{
         navigator.serviceWorker.register('./sw.js')
           .then(reg => console.log('[PWA] Service Worker registered:', reg.scope))
           .catch(err => console.log('[PWA] Service Worker failed:', err));
       }});
     }}
 
-    function scrollToTop() {{
+    function scrollToTop {{
       window.scrollTo({{ top: 0, behavior: 'smooth' }});
     }}
 
-    function initCyberCanvas() {{
+    function initCyberCanvas {{
       const canvas = document.getElementById('cyber-canvas');
       const ctx = canvas.getContext('2d');
       let w = canvas.width = window.innerWidth;
@@ -791,15 +779,15 @@ html_content = f"""<!DOCTYPE html>
 
       for (let i = 0; i < count; i++) {{
         particles.push({{
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4,
-          radius: Math.random() * 1.5 + 0.8
+          x: Math.random * w,
+          y: Math.random * h,
+          vx: (Math.random - 0.5) * 0.4,
+          vy: (Math.random - 0.5) * 0.4,
+          radius: Math.random * 1.5 + 0.8
         }});
       }}
 
-      function draw() {{
+      function draw {{
         ctx.clearRect(0, 0, w, h);
         ctx.fillStyle = 'rgba(56, 189, 248, 0.6)';
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
@@ -814,34 +802,34 @@ html_content = f"""<!DOCTYPE html>
           if (p.y < 0) p.y = h;
           if (p.y > h) p.y = 0;
 
-          ctx.beginPath();
+          ctx.beginPath;
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fill;
 
           for (let j = i + 1; j < particles.length; j++) {{
             const p2 = particles[j];
             const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
             if (dist < 110) {{
-              ctx.beginPath();
+              ctx.beginPath;
               ctx.moveTo(p.x, p.y);
               ctx.lineTo(p2.x, p2.y);
-              ctx.stroke();
+              ctx.stroke;
             }}
           }}
         }}
         requestAnimationFrame(draw);
       }}
 
-      window.addEventListener('resize', () => {{
+      window.addEventListener('resize',  => {{
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
       }});
 
-      draw();
+      draw;
     }}
 
     let radarChart = null;
-    function initRadarChart() {{
+    function initRadarChart {{
       const ctx = document.getElementById('securityRadarCanvas').getContext('2d');
       
       const labels = currentLang === 'zh' 
@@ -851,7 +839,7 @@ html_content = f"""<!DOCTYPE html>
         : ['Zero Trust & IAM', 'Multi-Cloud & GKE', 'AI Governance', 'SOC/SIEM Ops', 'FinOps & Cost', 'Board Strategy'];
 
       if (radarChart) {{
-        radarChart.destroy();
+        radarChart.destroy;
       }}
 
       radarChart = new Chart(ctx, {{
@@ -906,7 +894,7 @@ html_content = f"""<!DOCTYPE html>
       }});
     }}
 
-    function animateCounters() {{
+    function animateCounters {{
       const counters = document.querySelectorAll('.counter');
       counters.forEach(c => {{
         const target = parseFloat(c.getAttribute('data-target'));
@@ -919,7 +907,7 @@ html_content = f"""<!DOCTYPE html>
         const stepValue = target / totalSteps;
 
         let current = 0;
-        const timer = setInterval(() => {{
+        const timer = setInterval( => {{
           current += stepValue;
           if ((stepValue > 0 && current >= target) || (stepValue < 0 && current <= target)) {{
             c.textContent = `${{prefix}}${{target}}${{suffix}}`;
@@ -931,7 +919,7 @@ html_content = f"""<!DOCTYPE html>
       }});
     }}
 
-    function toggleTheme() {{
+    function toggleTheme {{
       const html = document.documentElement;
       const isDark = html.classList.contains('dark');
       if (isDark) {{
@@ -945,7 +933,7 @@ html_content = f"""<!DOCTYPE html>
         document.getElementById('theme-icon').textContent = '🌙';
         localStorage.setItem('theme', 'dark');
       }}
-      initRadarChart();
+      initRadarChart;
     }}
 
     function openLightbox(src, caption) {{
@@ -956,30 +944,30 @@ html_content = f"""<!DOCTYPE html>
       modal.classList.add('flex');
     }}
 
-    function closeLightbox() {{
+    function closeLightbox {{
       const modal = document.getElementById('lightbox-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }}
 
-    function openCoverLetter() {{
+    function openCoverLetter {{
       const modal = document.getElementById('letter-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }}
 
-    function closeCoverLetter() {{
+    function closeCoverLetter {{
       const modal = document.getElementById('letter-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }}
 
-    function copyCoverLetter() {{
+    function copyCoverLetter {{
       const text = document.getElementById('letter-content').innerText;
-      navigator.clipboard.writeText(text).then(() => {{
+      navigator.clipboard.writeText(text).then( => {{
         const toast = document.getElementById('copy-toast');
         toast.classList.remove('opacity-0');
-        setTimeout(() => toast.classList.add('opacity-0'), 2500);
+        setTimeout( => toast.classList.add('opacity-0'), 2500);
       }});
     }}
 
@@ -1196,7 +1184,7 @@ html_content = f"""<!DOCTYPE html>
         <pre class="whitespace-pre-wrap font-sans text-slate-200">${{d.letter.content}}</pre>
       `;
 
-      initRadarChart();
+      initRadarChart;
     }}
 
     let currentSpeakingFilter = 'all';
@@ -1266,15 +1254,15 @@ html_content = f"""<!DOCTYPE html>
       `).join('');
     }}
 
-    window.addEventListener('DOMContentLoaded', () => {{
-      initCyberCanvas();
+    window.addEventListener('DOMContentLoaded',  => {{
+      initCyberCanvas;
       const savedTheme = localStorage.getItem('theme') || 'dark';
       if (savedTheme === 'light') {{
-        toggleTheme();
+        toggleTheme;
       }}
       setLang('en');
-      initRadarChart();
-      animateCounters();
+      initRadarChart;
+      animateCounters;
     }});
   </script>
 

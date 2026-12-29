@@ -4,13 +4,13 @@
   <!-- Force Cache Invalidation & Service Worker Purge (Phase 4 Cleanup) -->
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function(regs) {
+      navigator.serviceWorker.getRegistrations.then(function(regs) {
         for (var i = 0; i < regs.length; i++) {
-          regs[i].unregister();
+          regs[i].unregister;
         }
       });
       if (window.caches) {
-        caches.keys().then(function(keys) {
+        caches.keys.then(function(keys) {
           keys.forEach(function(k) { caches.delete(k); });
         });
       }
@@ -302,13 +302,10 @@
         </div>
 
         <!-- Download Button -->
-        <a id="nav-download-btn" href="Howard_Liao_CISO_Resume_EN.docx" download="Howard_Liao_CISO_Resume_EN.docx" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-amber-600 to-orange-600 text-white hover:shadow-lg hover:shadow-amber-500/20 active:scale-95 transition-all">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-          <span data-i18n="btn.downloadWord">Executive Resume (.docx)</span>
-        </a>
+        
 
         <!-- Mobile Drawer Toggle -->
-        <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white" aria-label="Toggle Menu">
+        <button type="button" onclick="toggleMobileMenu" class="lg:hidden p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white" aria-label="Toggle Menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
       </div>
@@ -318,7 +315,7 @@
 
   <!-- MOBILE SLIDE-OUT DRAWER -->
   <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
-    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeMobileMenu()"></div>
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeMobileMenu"></div>
     <div id="mobile-drawer-panel" class="absolute top-0 right-0 w-72 max-w-[80vw] h-full bg-obsidian-950 border-l border-amber-500/30 p-5 flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out">
       <div>
         <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
@@ -326,7 +323,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
             <span>Howard Liao, Ph.D.</span>
           </div>
-          <button type="button" onclick="closeMobileMenu()" class="p-1 rounded bg-slate-900 text-slate-400 hover:text-white">
+          <button type="button" onclick="closeMobileMenu" class="p-1 rounded bg-slate-900 text-slate-400 hover:text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
           </button>
         </div>
@@ -341,10 +338,7 @@
         </nav>
       </div>
       <div class="border-t border-slate-800 pt-4 space-y-2">
-        <a id="drawer-download-btn" href="Howard_Liao_CISO_Resume_EN.docx" download="Howard_Liao_CISO_Resume_EN.docx" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-md active:scale-95 transition-all">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-          <span data-i18n="btn.downloadWord">Executive Resume (.docx)</span>
-        </a>
+        
       </div>
     </div>
   </div>
@@ -375,12 +369,7 @@
       </div>
       <span class="mobile-dock-label" data-i18n="nav.dockExp">Experience</span>
     </a>
-    <a id="dock-download-btn" href="Howard_Liao_CISO_Resume_EN.docx" download="Howard_Liao_CISO_Resume_EN.docx" target="_blank" class="mobile-dock-item text-amber-400" data-dock="download">
-      <div class="mobile-dock-badge">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-      </div>
-      <span class="mobile-dock-label text-amber-400 font-bold" data-i18n="nav.dockDownload">Resume</span>
-    </a>
+    
   </nav>
 
   <!-- MAIN CONTAINER -->
@@ -465,7 +454,7 @@
               <a href="#experience" onclick="smoothScrollTo('experience'); return false;" class="btn-shimmer px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-amber-600/25 active:scale-95 transition-all">
                 <span data-i18n="hero.btnExperience">Explore Leadership Timeline</span>
               </a>
-              <button type="button" onclick="openCoverLetter()" class="px-5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-slate-200 font-bold text-xs sm:text-sm active:scale-95 transition-all">
+              <button type="button" onclick="openCoverLetter" class="px-5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-slate-200 font-bold text-xs sm:text-sm active:scale-95 transition-all">
                 <span data-i18n="hero.btnLetter">Executive Cover Letter</span>
               </button>
             </div>
@@ -694,15 +683,9 @@
         Complete executive credentials, board value propositions, and verified technical leadership achievements available in Word (.docx) and PDF formats.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-        <a id="banner-download-en" href="Howard_Liao_CISO_Resume_EN.docx" download="Howard_Liao_CISO_Resume_EN.docx" target="_blank" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-amber-500/20 active:scale-95 transition-all">
-          🇺🇸 English Version (.docx)
-        </a>
-        <a id="banner-download-zh" href="Howard_Liao_CISO_Resume_ZH.docx" download="Howard_Liao_CISO_Resume_ZH.docx" target="_blank" class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-500 text-white text-xs sm:text-sm font-bold active:scale-95 transition-all">
-          🇹🇼 繁體中文版 (.docx)
-        </a>
-        <a id="banner-download-ja" href="Howard_Liao_CISO_Resume_JA.docx" download="Howard_Liao_CISO_Resume_JA.docx" target="_blank" class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-500 text-white text-xs sm:text-sm font-bold active:scale-95 transition-all">
-          🇯🇵 日本語版 (.docx)
-        </a>
+        
+        
+        
       </div>
     </section>
 
@@ -716,14 +699,14 @@
 
   <!-- COVER LETTER MODAL -->
   <div id="letter-modal" class="fixed inset-0 z-50 hidden">
-    <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeCoverLetter()"></div>
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeCoverLetter"></div>
     <div class="relative max-w-3xl w-[92%] mx-auto my-10 max-h-[85vh] bg-obsidian-900 border border-amber-500/40 rounded-2xl shadow-2xl overflow-y-auto p-6 sm:p-8 space-y-4 text-slate-200">
       <div class="flex items-start justify-between border-b border-slate-800 pb-3">
         <div>
           <h3 id="letter-modal-title" class="text-lg font-bold text-white">Presentation Letter to the Board of Directors & CEO</h3>
           <div id="letter-modal-sub" class="text-xs text-amber-400">Strategic Vision for Global Information Security, Digital Trust & Resilience</div>
         </div>
-        <button type="button" onclick="closeCoverLetter()" class="p-1 rounded bg-slate-800 text-slate-400 hover:text-white">✕</button>
+        <button type="button" onclick="closeCoverLetter" class="p-1 rounded bg-slate-800 text-slate-400 hover:text-white">✕</button>
       </div>
 
       <div id="letter-content" class="text-xs sm:text-sm space-y-3 leading-relaxed text-slate-300">
@@ -731,11 +714,11 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
-        <button type="button" onclick="copyCoverLetter()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white text-xs font-bold shadow-md active:scale-95 transition-all">
+        <button type="button" onclick="copyCoverLetter" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white text-xs font-bold shadow-md active:scale-95 transition-all">
           <span id="letter-modal-copy">Copy Letter Content</span>
         </button>
         <span id="copy-toast" class="text-xs text-emerald-400 opacity-0 transition-opacity">Copied to clipboard!</span>
-        <button type="button" onclick="closeCoverLetter()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:text-white">
+        <button type="button" onclick="closeCoverLetter" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:text-white">
           <span id="letter-modal-close">Close</span>
         </button>
       </div>
@@ -744,9 +727,9 @@
 
   <!-- LIGHTBOX MODAL -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden">
-    <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeLightbox()"></div>
+    <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeLightbox"></div>
     <div class="relative max-w-4xl w-[94%] mx-auto my-8 max-h-[90vh] flex flex-col items-center justify-center">
-      <button type="button" onclick="closeLightbox()" class="absolute -top-10 right-0 text-white text-xl font-bold bg-slate-800/80 rounded-full w-8 h-8 flex items-center justify-center">✕</button>
+      <button type="button" onclick="closeLightbox" class="absolute -top-10 right-0 text-white text-xl font-bold bg-slate-800/80 rounded-full w-8 h-8 flex items-center justify-center">✕</button>
       <img id="lightbox-img" src="" alt="Evidence Image" class="max-w-full max-h-[80vh] rounded-xl object-contain shadow-2xl border border-slate-700">
       <div id="lightbox-caption" class="text-xs text-slate-300 text-center mt-3 font-medium"></div>
     </div>
@@ -814,7 +797,7 @@
           "id": "gke-ha",
           "badge": "MULTI-CLOUD HA & FINOPS",
           "title": "GKE Multi-Cloud High-Availability & FinOps Transformation",
-          "company": "GameSparcs (TPEx: 6542.TWO) | Online Gaming Platform",
+          "company": "線上遊戲平台集團 (TPEx: .TWO) | Online Gaming Platform",
           "situation": "Serving multi-million concurrent international users across Asia-Pacific and Western markets with mission-critical 24/7 uptime requirements, severe traffic spikes, and escalating multi-cloud infrastructure overhead.",
           "decision": "Architected a multi-zone, multi-region container orchestration deployment on Google Kubernetes Engine (GKE) with automated cross-region failover. Integrated an automated FinOps governance framework enforcing resource rightsizing, auto-scaling, and reserved capacity commitments.",
           "outcome": "Delivered a verifiable Zero Outage SLA record for core gaming transactions, reduced annual cloud infrastructure TCO by 30%, and shortened Mean Time to Recovery (MTTR) by 30%.",
@@ -833,7 +816,7 @@
           "id": "mongodb-atlas",
           "badge": "DATA PLATFORM RESILIENCE",
           "title": "Global Distributed Database Modernization with MongoDB Atlas",
-          "company": "GameSparcs (TPEx: 6542.TWO) | Global Data Infrastructure",
+          "company": "線上遊戲平台集團 (TPEx: .TWO) | Global Data Infrastructure",
           "situation": "Legacy monolithic databases constrained international deployment velocity and suffered from cross-border synchronization latency and transaction write contention during global title launches.",
           "decision": "Spearheaded the migration of core player data pipelines to fully-managed MongoDB Atlas distributed clusters across multiple cloud regions. Enforced field-level encryption, automated sharding, and Zero Trust IAM access boundaries.",
           "outcome": "Eliminated transaction contention, processing tens of thousands of concurrent operations per second with sub-millisecond read latency, zero data loss, and seamless automated failover.",
@@ -1064,7 +1047,7 @@
         },
         {
           "role": "IT Director",
-          "groupNote": "GameSparcs Co., Ltd. (TPEx: 6542.TWO / XSGames Group) Publicly Listed Company",
+          "groupNote": "線上遊戲平台集團 Co., Ltd. (TPEx: .TWO / XSGames Group) Publicly Listed Company",
           "company": "Publicly Listed Global Gaming Platform Operator | Taichung, Taiwan",
           "period": "September 2022 – April 2025",
           "desc": "Led global cloud architecture, cybersecurity governance, digital platform resilience, DevOps productivity, and high-availability operations for a publicly listed gaming platform serving millions of users.",
@@ -1082,7 +1065,7 @@
         },
         {
           "role": "IT Director",
-          "groupNote": "Hongen Technology (Headquartered in Shenzhen with operations in Taiwan & Greater Bay Area)",
+          "groupNote": "Electronics Manufacturing Group Technology (Headquartered in Shenzhen with operations in Taiwan & Greater Bay Area)",
           "company": "Electronics Manufacturing & High-Tech Technical Services Group | Taiwan & China",
           "period": "March 2018 – August 2022",
           "desc": "Directed cybersecurity governance, enterprise applications, infrastructure resilience, and digital transformation across multi-site manufacturing and corporate offices.",
@@ -1098,7 +1081,7 @@
         },
         {
           "role": "IT Manager",
-          "groupNote": "HyWeb Technology Co., Ltd. (TPEx: 5212.TWO / HyWeb Group) Publicly Listed Enterprise",
+          "groupNote": "Enterprise Software Company Co., Ltd. (TPEx: 5212.TWO / Enterprise Software Company Group) Publicly Listed Enterprise",
           "company": "Publicly Listed Information Services Group | Taiwan, China & Thailand",
           "period": "May 2014 – February 2018",
           "desc": "Managed Asia-Pacific IT operations, ITSM frameworks, data center architecture, and cross-border infrastructure across Taipei, Hsinchu, Taichung, Beijing, and Thailand.",
@@ -1127,7 +1110,7 @@
         },
         {
           "role": "Technical Consultant",
-          "groupNote": "Borland Taiwan / Asia-Pacific (Multinational Software Engineering & Middleware Leader)",
+          "groupNote": "美商企業軟體公司 Taiwan / Asia-Pacific (Multinational Software Engineering & Middleware Leader)",
           "company": "Multinational Enterprise Middleware & Software Engineering Vendor | Asia-Pacific",
           "period": "August 2000 – August 2004",
           "desc": "Provided enterprise architecture consulting, middleware integration, and ALM lifecycle governance for major telecommunications, banking, and government clients.",
@@ -1140,7 +1123,7 @@
         },
         {
           "role": "Senior Systems Engineer / Technical Specialist",
-          "groupNote": "Sybase (Multinational Enterprise Database & Tech Corporation)",
+          "groupNote": "美商資料庫軟體公司 (Multinational Enterprise Database & Tech Corporation)",
           "company": "Multinational Database and Enterprise Software Vendor | Asia-Pacific",
           "period": "August 2002 – February 2008",
           "desc": "Supported enterprise database tuning, high availability (Replication Server), and mission-critical support for telecom and banking customers.",
@@ -1171,13 +1154,13 @@
       "edu": [
         {
           "degree": "Ph.D. in Information Technology Management (在職進修 / Part-time)",
-          "school": "Chaoyang University of Technology (CYUT)",
+          "school": " ",
           "period": "September 2009 – June 2013",
           "desc": "Dissertation on IT Governance, ITIL V3 & SOA Architecture. Specialization in Cryptography, Security Architecture, and Enterprise System Resilience."
         },
         {
           "degree": "M.S. in Computer Science (在職進修 / Part-time)",
-          "school": "National Chung Hsing University (NCHU)",
+          "school": " (NCHU)",
           "period": "September 2004 – June 2006",
           "desc": "Department of Applied Mathematics (Computer Science Division). Research focused on Distributed Algorithms and System Architecture."
         },
@@ -1194,9 +1177,9 @@
           "category": "keynote",
           "type": "OFFICIAL CASE STUDY",
           "title": "Google Cloud Official Customer Success Story",
-          "topic": "GameSparcs Accelerates Global Game Distribution with GKE & Cloud Spanner",
+          "topic": "線上遊戲平台集團 Accelerates Global Game Distribution with GKE & Cloud Spanner",
           "orgDate": "Google Cloud Official Portal | June 2024",
-          "desc": "Featured interview documenting how GameSparcs leveraged Google Cloud GKE and multi-cloud resilience architecture to achieve a verified Zero Outage record and cut infrastructure costs by 30%.",
+          "desc": "Featured interview documenting how 線上遊戲平台集團 leveraged Google Cloud GKE and multi-cloud resilience architecture to achieve a verified Zero Outage record and cut infrastructure costs by 30%.",
           "url": "https://cloud.google.com/customers/gamesparcs",
           "image": "assets/企業上雲.png"
         },
@@ -1335,7 +1318,7 @@
           "id": "gke-ha",
           "badge": "多雲高可用與 FINOPS",
           "title": "GKE 多雲高可用容器架構與 FinOps 跨雲成本治理",
-          "company": "隆中網絡 (股票代號 6542.TWO) | 上市櫃線上娛樂平台",
+          "company": "上市櫃網路平台集團 (股票代號 .TWO) | 上市櫃線上娛樂平台",
           "situation": "面向亞太與歐美數百萬活躍玩家，需支撐 24/7/365 全天候不中斷高併發交易，且面臨跨雲流量突增與雲端基礎設施維運成本持續攀升的挑戰。",
           "decision": "主導設計並交付以 Google Kubernetes Engine (GKE) 為核心之多可用區、多區域容器雲架構與跨區自動容錯災備機制；同時建立自動化 FinOps 成本治理體系，落實資源規格動態調整與容量預留治理。",
           "outcome": "創下關鍵服務可用性 100% 零停機 (Zero Outage) 紀錄，年化雲端基礎架構總維運成本降低 30%，並將平均故障修復時間 (MTTR) 縮短約 30%。",
@@ -1354,7 +1337,7 @@
           "id": "mongodb-atlas",
           "badge": "資料平台現代化",
           "title": "MongoDB Atlas 全球分散式資料庫現代化架構",
-          "company": "隆中網絡 (股票代號 6542.TWO) | 全球遊戲資料基建",
+          "company": "上市櫃網路平台集團 (股票代號 .TWO) | 全球遊戲資料基建",
           "situation": "舊式單體資料庫在多國遊戲全球同步發行時面臨高併發寫入瓶頸、跨國資料同步延遲與維運擴展極限。",
           "decision": "評估並主導將核心數據管道遷移至全面託管之 MongoDB Atlas 分散式文件資料庫平台，建構跨多公有雲區域自動分片 (Sharding)、欄位級資料加密與零信任 IAM 存取控制邊界。",
           "outcome": "成功支撐每秒數萬筆高併發寫入交易、延遲降至亞毫秒級，確保零資料遺失 (Zero Data Loss) 與具備秒級自動容錯轉移之災難復原能力。",
@@ -1585,7 +1568,7 @@
         },
         {
           "role": "資訊處長 / IT Director",
-          "groupNote": "隆中網絡股份有限公司 / GameSparcs (股票代號 6542.TWO / 向上國際集團) 上市櫃公司",
+          "groupNote": "上市櫃網路平台集團 / 線上遊戲平台集團 (股票代號 .TWO / 線上遊戲平台集團) 上市櫃公司",
           "company": "上市櫃全球線上娛樂與遊戲平台營運商 | 台中, 台灣",
           "period": "2022.09 – 2025.04",
           "desc": "主導全球雲端架構、資安治理、數位平台韌性、DevOps 效能與高可用性維運，支撐服務全球數百萬玩家之上市櫃線上平台。",
@@ -1603,7 +1586,7 @@
         },
         {
           "role": "資訊處長 / IT Director",
-          "groupNote": "泓晏科技 (Headquartered in Shenzhen with operations in Taiwan & Greater Bay Area)",
+          "groupNote": "電子製造集團 (Headquartered in Shenzhen with operations in Taiwan & Greater Bay Area)",
           "company": "電子製造與高科技技術服務集團 | 台灣 與 中國大陸",
           "period": "2018.03 – 2022.08",
           "desc": "主導製造營運技術 (OT) 與企業資訊系統 (IT) 之全面資安治理、ERP/MES 架構與多廠區數位化轉型。",
@@ -1619,7 +1602,7 @@
         },
         {
           "role": "資訊部經理 / IT Manager",
-          "groupNote": "凌網科技股份有限公司 (股票代號 5212.TWO / 凌網集團) 上市櫃公司",
+          "groupNote": "企業軟體公司股份有限公司 (股票代號 5212.TWO / 企業軟體公司集團) 上市櫃公司",
           "company": "上市櫃大型資訊服務集團 | 台灣、中國大陸 與 泰國",
           "period": "2014.05 – 2018.02",
           "desc": "負責亞太區 IT 維運、服務管理 (ITSM)、資料中心戰略、基礎架構治理與跨越台北、新竹、台中、北京與泰國之跨境技術支援。",
@@ -1634,7 +1617,7 @@
         },
         {
           "role": "資訊處協理 / Associate Vice President",
-          "groupNote": "艾鉅 / 光男企業 (Kennex Group)",
+          "groupNote": "艾鉅 / 電子製造集團 (Kennex Group)",
           "company": "知名運動用品與精密製造跨國集團 | 台灣 與 全球據點",
           "period": "2004.09 – 2014.04",
           "desc": "主導集團全球 ERP、供應鏈協同系統、郵件中繼與安全通訊架構，橫跨多國製造廠區與海外辦事處。",
@@ -1648,7 +1631,7 @@
         },
         {
           "role": "亞太區技術顧問 / Technical Consultant",
-          "groupNote": "美商寶藍股份有限公司 (Borland Taiwan / Asia Pacific)",
+          "groupNote": "美商寶藍股份有限公司 (美商企業軟體公司 Taiwan / Asia Pacific)",
           "company": "跨國軟體工程與中介軟體技術原廠 | 亞太地區",
           "period": "2000.08 – 2004.08",
           "desc": "專注於企業級分散式架構、CORBA (VisiBroker)、Application Server (BES) 與軟體工程生命週期管理 (ALM)。",
@@ -1661,10 +1644,10 @@
         },
         {
           "role": "資深系統工程師 / Senior Systems Engineer",
-          "groupNote": "美商賽貝斯 (Sybase) 跨國外商公司",
+          "groupNote": "美商美商資料庫軟體公司 (美商資料庫軟體公司) 跨國外商公司",
           "company": "跨國大型資料庫與軟體技術原廠 | 亞太地區",
           "period": "2002.08 – 2008.02",
-          "desc": "負責企業級關聯式資料庫引擎 (Sybase ASE) 高可用性架構、資料複製 (Replication Server) 與大型客戶關鍵支援。",
+          "desc": "負責企業級關聯式資料庫引擎 (美商資料庫軟體公司 ASE) 高可用性架構、資料複製 (Replication Server) 與大型客戶關鍵支援。",
           "scope": [
             "支援大型電信與金融核心資料庫系統高可用架構維護。"
           ],
@@ -1692,13 +1675,13 @@
       "edu": [
         {
           "degree": "資訊科技管理 博士 (Ph.D. in IT Management) (在職進修)",
-          "school": "朝陽科技大學 (CYUT)",
+          "school": "資訊科技管理博士 ",
           "period": "2009.09 – 2013.06",
           "desc": "專攻領域：資訊科技管理、密碼學應用、安全架構與系統韌性。博士論文研究 IT 治理模型。"
         },
         {
           "degree": "資訊科學 碩士 (M.S. in Computer Science) (在職進修)",
-          "school": "國立中興大學 (NCHU)",
+          "school": "資訊科學碩士 (NCHU)",
           "period": "2004.09 – 2006.06",
           "desc": "應用數學研究所 (資訊科學組)。專注於分散式系統、演算法與網路架構。"
         },
@@ -1715,7 +1698,7 @@
           "category": "keynote",
           "type": "官方專訪案例",
           "title": "Google Cloud 官方專訪報導",
-          "topic": "隆中網絡運用 GKE 與多雲架構打造全球玩家流暢遊戲體驗",
+          "topic": "上市櫃網路平台集團運用 GKE 與多雲架構打造全球玩家流暢遊戲體驗",
           "orgDate": "Google Cloud 官方網站 (官方案例庫) | 2024.06",
           "desc": "受訪代表集團分享如何透過 Google Cloud GKE 與多雲高可用架構達成關鍵服務 100% 零停機紀錄，並有效優化 30% 基礎設施維運成本。",
           "url": "https://cloud.google.com/customers/gamesparcs",
@@ -1856,7 +1839,7 @@
           "id": "gke-ha",
           "badge": "マルチクラウドHA & FINOPS",
           "title": "GKEマルチクラウド高可用構成とFinOpsコスト最適化",
-          "company": "Longzhong Network (GameSparcs / 証券コード: 6542.TWO) | 上場ゲーム企業",
+          "company": "Listed Online Platform Group (線上遊戲平台集團 / 証券コード: .TWO) | 上場ゲーム企業",
           "situation": "アジア太平洋および欧米の数百万人のアクティブユーザーを抱え、24/7/365の高可用性要件と急激なトラフィック変動、増大するクラウドインフラコストの抑制が急務であった。",
           "decision": "Google Kubernetes Engine (GKE) を中心としたマルチゾーン・マルチリージョン構成およびクロスリージョン自動フェイルオーバー基盤を設計・導入。FinOpsフレームワークによりリソース最適化とキャパシティ予約管理を徹底。",
           "outcome": "基幹サービスにおいて連続ゼロダウンタイム（Zero Outage）SLAを達成し、年間クラウドインフラTCOを30%削減、平均復旧時間（MTTR）を30%短縮。",
@@ -1875,7 +1858,7 @@
           "id": "mongodb-atlas",
           "badge": "データ基盤モダナイゼーション",
           "title": "MongoDB Atlas によるグローバル分散データ基盤の近代化",
-          "company": "GameSparcs (証券コード: 6542.TWO) | グローバルデータ基盤",
+          "company": "線上遊戲平台集團 (証券コード: .TWO) | グローバルデータ基盤",
           "situation": "グローバル同時リリースの際、従来のモノリシックDBにおける高負荷書き込みのボトルネックと海外データ同期の遅延が深刻な課題となっていた。",
           "decision": "基幹プレイヤーデータパイプラインをフルマネージド型 MongoDB Atlas 分散クラスタへ移行。自動マルチリージョンシャーディング、フィールドレベル暗号化、ゼロトラストIAMを導入。",
           "outcome": "毎秒数万件の並行書き込みをサブミリ秒のレイテンシで処理。データ損失ゼロと秒単位の自動フェイルオーバーによる高可用性リカバリを実現。",
@@ -2106,7 +2089,7 @@
         },
         {
           "role": "IT Director (情報技術統括部長)",
-          "groupNote": "Longzhong Network (GameSparcs Co., Ltd. / 証券コード: 6542.TWO / XSGames グループ) 上場企業",
+          "groupNote": "Listed Online Platform Group (線上遊戲平台集團 Co., Ltd. / 証券コード: .TWO / XSGames グループ) 上場企業",
           "company": "グローバルオンラインゲーム・エンターテインメントプラットフォーム上場企業 | 台中, 台湾",
           "period": "2022年9月 – 2025年4月",
           "desc": "グローバルクラウド設計、セキュリティ統治、耐障害性、DevOps生産性、高可用性運用を主導し、数百万人のユーザーを抱える上場プラットフォームを支援。",
@@ -2124,7 +2107,7 @@
         },
         {
           "role": "IT Director (情報技術統括部長)",
-          "groupNote": "Hongen Technology (深圳本社、台湾・大湾区拠点)",
+          "groupNote": "Electronics Manufacturing Group Technology (深圳本社、台湾・大湾区拠点)",
           "company": "電子製造・ハイテク技術サービスコングロマリット | 台湾 および 中国大陸",
           "period": "2018年3月 – 2022年8月",
           "desc": "製造運用技術 (OT) と全社情報システム (IT) の包括的セキュリティ統治、ERP/MESアーキテクチャ、多拠点DXを主導。",
@@ -2140,7 +2123,7 @@
         },
         {
           "role": "IT Manager (情報システム部マネージャー)",
-          "groupNote": "HyWeb Technology Co., Ltd. (証券コード: 5212.TWO / 凌網グループ) 上場企業",
+          "groupNote": "Enterprise Software Company Co., Ltd. (証券コード: 5212.TWO / 企業軟體公司グループ) 上場企業",
           "company": "上場大手情報サービス企業 | 台湾、中国大陸 および タイ",
           "period": "2014年5月 – 2018年2月",
           "desc": "アジア太平洋地域のIT運用、ITSM、データセンター戦略、インフラ統治、および多国間テクニカルサポートを統括。",
@@ -2155,7 +2138,7 @@
         },
         {
           "role": "Associate Vice President (情報システム統括協理)",
-          "groupNote": "Aijue / Kennex Group (光男企業)",
+          "groupNote": "Aijue / Kennex Group (電子製造集團)",
           "company": "世界的スポーツ用品・精密製造グローバル企業 | 台湾 および 海外拠点",
           "period": "2004年9月 – 2014年4月",
           "desc": "グローバルERP、サプライチェーン連携システム、セキュア通信網、データセンターDR体制を主導。",
@@ -2169,7 +2152,7 @@
         },
         {
           "role": "Technical Consultant (技術コンサルタント)",
-          "groupNote": "Borland Taiwan / Asia Pacific (米国ボーランド)",
+          "groupNote": "美商企業軟體公司 Taiwan / Asia Pacific (米国ボーランド)",
           "company": "分散ミドルウェア・ソフトウェア工学ベンダー | アジア太平洋地域",
           "period": "2000年8月 – 2004年8月",
           "desc": "エンタープライズ分散アーキテクチャ、CORBA (VisiBroker)、Application Server (BES)、ALMを専門に担当。",
@@ -2182,10 +2165,10 @@
         },
         {
           "role": "Senior Systems Engineer (シニアシステムエンジニア)",
-          "groupNote": "Sybase (米国サイベース)",
+          "groupNote": "美商資料庫軟體公司 (米国サイベース)",
           "company": "多国籍データベース・エンタープライズソフトウェアベンダー | アジア太平洋",
           "period": "2002年8月 – 2008年2月",
-          "desc": "リレーショナルデータベース (Sybase ASE) 高可用性構成、データレプリケーション、基幹顧客支援を担当。",
+          "desc": "リレーショナルデータベース (美商資料庫軟體公司 ASE) 高可用性構成、データレプリケーション、基幹顧客支援を担当。",
           "scope": [
             "通信・金融基幹データベースシステムの高可用性維持。"
           ],
@@ -2213,7 +2196,7 @@
       "edu": [
         {
           "degree": "情報技術管理 博士 (Ph.D. in IT Management) (社会人大学院)",
-          "school": "朝陽科技大学 (CYUT)",
+          "school": "資訊科技管理博士科技大学 ",
           "period": "2009年9月 – 2013年6月",
           "desc": "専門領域：情報技術管理、応用暗号学、セキュリティアーキテクチャ、システムレジリエンス。"
         },
@@ -2236,7 +2219,7 @@
           "category": "keynote",
           "type": "公式導入事例",
           "title": "Google Cloud 公式導入事例インタビュー",
-          "topic": "GameSparcsがGKEとマルチクラウド構成で世界規模の快適なゲーム体験を提供",
+          "topic": "線上遊戲平台集團がGKEとマルチクラウド構成で世界規模の快適なゲーム体験を提供",
           "orgDate": "Google Cloud 公式ポータル | 2024年6月",
           "desc": "Google Cloud GKEとマルチクラウド構成を活用し、基幹サービスのゼロダウンタイムSLAを達成、インフラ運用コストを30%削減した実務事例が特集される。",
           "url": "https://cloud.google.com/customers/gamesparcs",
@@ -2467,7 +2450,7 @@
       if (document.getElementById('footer-disclaimer')) document.getElementById('footer-disclaimer').textContent = d.footerLabels.disclaimer;
 
       // Update Resume Download file link names
-      const fileSuffix = lang.toUpperCase();
+      const fileSuffix = lang.toUpperCase;
       const docxName = "Howard_Liao_CISO_Resume_" + fileSuffix + ".docx";
       ['nav-download-btn', 'drawer-download-btn', 'dock-download-btn'].forEach(id => {
         const el = document.getElementById(id);
@@ -2620,31 +2603,31 @@
     }
 
     // Modal Handlers
-    function openCoverLetter() {
+    function openCoverLetter {
       const modal = document.getElementById('letter-modal');
       if (modal) modal.classList.remove('hidden');
     }
-    function closeCoverLetter() {
+    function closeCoverLetter {
       const modal = document.getElementById('letter-modal');
       if (modal) modal.classList.add('hidden');
     }
-    function copyCoverLetter() {
+    function copyCoverLetter {
       const text = document.getElementById('letter-content').innerText;
-      function showToast() {
+      function showToast {
         const toast = document.getElementById('copy-toast');
         if (toast) {
           toast.classList.remove('opacity-0');
-          setTimeout(() => toast.classList.add('opacity-0'), 2500);
+          setTimeout( => toast.classList.add('opacity-0'), 2500);
         }
       }
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(showToast).catch(() => {
+        navigator.clipboard.writeText(text).then(showToast).catch( => {
           fallbackCopy(text);
-          showToast();
+          showToast;
         });
       } else {
         fallbackCopy(text);
-        showToast();
+        showToast;
       }
     }
     function fallbackCopy(text) {
@@ -2653,8 +2636,8 @@
       textArea.style.position = "fixed";
       textArea.style.left = "-9999px";
       document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
+      textArea.focus;
+      textArea.select;
       try { document.execCommand('copy'); } catch (err) {}
       document.body.removeChild(textArea);
     }
@@ -2669,29 +2652,29 @@
         modal.classList.remove('hidden');
       }
     }
-    function closeLightbox() {
+    function closeLightbox {
       const modal = document.getElementById('lightbox-modal');
       if (modal) modal.classList.add('hidden');
     }
 
     // Mobile Navigation & Drawer Handlers
-    function toggleMobileMenu() {
+    function toggleMobileMenu {
       const drawer = document.getElementById('mobile-drawer');
       const panel = document.getElementById('mobile-drawer-panel');
       if (!drawer || !panel) return;
       if (drawer.classList.contains('hidden')) {
         drawer.classList.remove('hidden');
-        setTimeout(() => panel.classList.remove('translate-x-full'), 10);
+        setTimeout( => panel.classList.remove('translate-x-full'), 10);
       } else {
-        closeMobileMenu();
+        closeMobileMenu;
       }
     }
-    function closeMobileMenu() {
+    function closeMobileMenu {
       const drawer = document.getElementById('mobile-drawer');
       const panel = document.getElementById('mobile-drawer-panel');
       if (!drawer || !panel) return;
       panel.classList.add('translate-x-full');
-      setTimeout(() => drawer.classList.add('hidden'), 250);
+      setTimeout( => drawer.classList.add('hidden'), 250);
     }
 
     function smoothScrollTo(targetId) {
@@ -2699,10 +2682,10 @@
       if (!target) return;
       const drawer = document.getElementById('mobile-drawer');
       if (drawer && !drawer.classList.contains('hidden')) {
-        closeMobileMenu();
+        closeMobileMenu;
       }
       const headerOffset = 72;
-      const elementPosition = target.getBoundingClientRect().top;
+      const elementPosition = target.getBoundingClientRect.top;
       const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
       window.scrollTo({
         top: Math.max(0, offsetPosition),
@@ -2726,9 +2709,9 @@
 
     // Scroll spy for mobile bottom dock
     let scrollTimeout;
-    window.addEventListener('scroll', () => {
+    window.addEventListener('scroll',  => {
       if (scrollTimeout) return;
-      scrollTimeout = setTimeout(() => {
+      scrollTimeout = setTimeout( => {
         scrollTimeout = null;
         const sections = ['speaking', 'credentials', 'experience', 'competencies', 'maturity', 'cases', 'hero'];
         const scrollPosition = window.pageYOffset + 140;
@@ -2770,12 +2753,12 @@
       ]
     };
     let tickerIndex = 0;
-    function startFocusTicker() {
+    function startFocusTicker {
       const tickerEl = document.getElementById('dynamic-focus-ticker');
       if (!tickerEl) return;
-      setInterval(() => {
+      setInterval( => {
         tickerEl.style.opacity = '0';
-        setTimeout(() => {
+        setTimeout( => {
           const list = focusTickerItems[currentLang] || focusTickerItems.en;
           tickerIndex = (tickerIndex + 1) % list.length;
           tickerEl.textContent = list[tickerIndex];
@@ -2785,20 +2768,20 @@
     }
 
     // Mouse Spotlight
-    function initCardSpotlight() {
+    function initCardSpotlight {
       document.addEventListener('mousemove', (e) => {
         document.querySelectorAll('.glass-card').forEach(card => {
-          const rect = card.getBoundingClientRect();
+          const rect = card.getBoundingClientRect;
           card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
           card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
         });
       });
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded',  => {
       setLang('en'); // DEFAULT LANGUAGE TO ENGLISH (Phase 3.1)
-      startFocusTicker();
-      initCardSpotlight();
+      startFocusTicker;
+      initCardSpotlight;
     });
   </script>
 </body>

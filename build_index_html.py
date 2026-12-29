@@ -148,20 +148,16 @@ html_template = """<!DOCTYPE html>
         </div>
 
         <!-- Cover Letter Modal Button -->
-        <button onclick="openCoverLetter()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 transition-all shadow-sm">
+        <button onclick="openCoverLetter" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 transition-all shadow-sm">
           <span>✉️</span>
           <span data-i18n="btn.coverLetter">Cover Letter</span>
         </button>
 
         <!-- Download Word Resume Button -->
-        <a href="Howard_Liao_CISO_Resume.docx" download="Howard_Liao_CISO_Resume.docx" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-md transition-all hover:scale-105 active:scale-95">
-          <span>📄</span>
-          <span class="hidden md:inline" data-i18n="btn.downloadResume">Download Word (.docx)</span>
-          <span class="md:hidden">.DOCX</span>
-        </a>
+        
 
         <!-- Theme Toggle -->
-        <button onclick="toggleTheme()" class="p-2 rounded-lg bg-obsidian-900 border border-slate-700/60 text-slate-300 hover:text-white transition-colors" title="Toggle Theme">
+        <button onclick="toggleTheme" class="p-2 rounded-lg bg-obsidian-900 border border-slate-700/60 text-slate-300 hover:text-white transition-colors" title="Toggle Theme">
           <span id="theme-icon">🌙</span>
         </button>
       </div>
@@ -235,9 +231,7 @@ html_template = """<!DOCTYPE html>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300">
                 <span>📍</span> Taiwan (Open to Global Sites)
               </span>
-              <a href="tel:+886975323161" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-cyan-400 transition-colors">
-                <span>📱</span> +886-975-323161
-              </a>
+              
               <a href="mailto:Liao.Howard@gmail.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-cyan-400 transition-colors">
                 <span>✉️</span> Liao.Howard@gmail.com
               </a>
@@ -259,12 +253,10 @@ html_template = """<!DOCTYPE html>
               <a href="#experience" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold shadow-lg shadow-cyan-900/30 transition-all hover:scale-105 active:scale-95" data-i18n="hero.btnExperience">
                 Explore Career Milestones
               </a>
-              <button onclick="openCoverLetter()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold border border-slate-700 transition-all" data-i18n="hero.btnLetter">
+              <button onclick="openCoverLetter" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold border border-slate-700 transition-all" data-i18n="hero.btnLetter">
                 View C-Level Cover Letter
               </button>
-              <a href="Howard_Liao_CISO_Resume.docx" download="Howard_Liao_CISO_Resume.docx" class="px-5 py-2.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 text-sm font-semibold transition-all">
-                📥 1-Click .DOCX
-              </a>
+              
             </div>
 
           </div>
@@ -452,23 +444,23 @@ html_template = """<!DOCTYPE html>
       <span>•</span>
       <a href="mailto:Liao.Howard@gmail.com" class="hover:text-cyan-400 transition-colors">Liao.Howard@gmail.com</a>
       <span>•</span>
-      <a href="tel:+886975323161" class="hover:text-cyan-400 transition-colors">+886-975-323161</a>
+      
     </div>
     <p>© 2026 Howard Liao, Ph.D. (廖倫豪 博士). All rights reserved. Progressive Web App (PWA) Enabled.</p>
   </footer>
 
   <!-- LIGHTBOX MODAL -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="closeLightbox()">
-    <div class="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center" onclick="event.stopPropagation()">
-      <button onclick="closeLightbox()" class="absolute -top-12 right-0 text-white text-3xl font-bold hover:text-cyan-400">✕</button>
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="closeLightbox">
+    <div class="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center" onclick="event.stopPropagation">
+      <button onclick="closeLightbox" class="absolute -top-12 right-0 text-white text-3xl font-bold hover:text-cyan-400">✕</button>
       <img id="lightbox-img" src="" alt="Enlarged Evidence" class="max-h-[80vh] w-auto max-w-full rounded-xl shadow-2xl object-contain border border-slate-700">
       <p id="lightbox-caption" class="text-slate-300 text-sm mt-3 text-center"></p>
     </div>
   </div>
 
   <!-- COVER LETTER MODAL -->
-  <div id="letter-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeCoverLetter()">
-    <div class="bg-obsidian-900 border border-slate-700 rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+  <div id="letter-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeCoverLetter">
+    <div class="bg-obsidian-900 border border-slate-700 rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation">
       
       <!-- Modal Header -->
       <div class="p-6 border-b border-slate-800 flex items-center justify-between">
@@ -479,7 +471,7 @@ html_template = """<!DOCTYPE html>
             <p class="text-xs text-slate-400" data-i18n="letter.subtitle">Direct Message to Board, CEO & Global CIO</p>
           </div>
         </div>
-        <button onclick="closeCoverLetter()" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
+        <button onclick="closeCoverLetter" class="text-slate-400 hover:text-white text-2xl font-bold">✕</button>
       </div>
 
       <!-- Modal Body -->
@@ -491,10 +483,10 @@ html_template = """<!DOCTYPE html>
       <div class="p-4 border-t border-slate-800 bg-obsidian-950 flex items-center justify-between">
         <span id="copy-toast" class="text-xs font-semibold text-emerald-400 opacity-0 transition-opacity">✓ Copied to clipboard!</span>
         <div class="flex items-center gap-3">
-          <button onclick="copyCoverLetter()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow-md transition-all">
+          <button onclick="copyCoverLetter" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow-md transition-all">
             📋 Copy Letter
           </button>
-          <button onclick="closeCoverLetter()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-all">
+          <button onclick="closeCoverLetter" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-all">
             Close
           </button>
         </div>
@@ -507,7 +499,7 @@ html_template = """<!DOCTYPE html>
   <script>
     // PWA Service Worker Registration
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
+      window.addEventListener('load',  => {
         navigator.serviceWorker.register('./sw.js')
           .then(reg => console.log('[PWA] Service Worker registered:', reg.scope))
           .catch(err => console.log('[PWA] Service Worker failed:', err));
@@ -515,7 +507,7 @@ html_template = """<!DOCTYPE html>
     }
 
     // Theme Management
-    function toggleTheme() {
+    function toggleTheme {
       const html = document.documentElement;
       const isDark = html.classList.contains('dark');
       if (isDark) {
@@ -540,31 +532,31 @@ html_template = """<!DOCTYPE html>
       modal.classList.add('flex');
     }
 
-    function closeLightbox() {
+    function closeLightbox {
       const modal = document.getElementById('lightbox-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
     // Cover Letter Helpers
-    function openCoverLetter() {
+    function openCoverLetter {
       const modal = document.getElementById('letter-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    function closeCoverLetter() {
+    function closeCoverLetter {
       const modal = document.getElementById('letter-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    function copyCoverLetter() {
+    function copyCoverLetter {
       const text = document.getElementById('letter-content').innerText;
-      navigator.clipboard.writeText(text).then(() => {
+      navigator.clipboard.writeText(text).then( => {
         const toast = document.getElementById('copy-toast');
         toast.classList.remove('opacity-0');
-        setTimeout(() => toast.classList.add('opacity-0'), 2500);
+        setTimeout( => toast.classList.add('opacity-0'), 2500);
       });
     }
 
@@ -707,7 +699,7 @@ html_template = """<!DOCTYPE html>
           items: [
             {
               role: "Vice President / Group Cybersecurity & Digital Transformation Lead",
-              groupNote: "(Kaohsiung, Shanghai, Taipei / Shengxin, Shengji Network / China Poker City / Taipei Finger International Co., Ltd.) Listed Affiliate Group",
+              groupNote: "(Kaohsiung, Shanghai, Taipei / Online Gaming Platform Group, Online Gaming Platform Group Network / China Poker City / Taipei Finger International Co., Ltd.) Listed Affiliate Group",
               company: "Confidential Group | Taiwan | Multi-site Operations",
               period: "May 2025 – Present",
               desc: "Acting in a CISO-level capacity, leading group cybersecurity strategy, cloud and infrastructure governance, enterprise resilience, and AI governance across multiple business units.",
@@ -731,7 +723,7 @@ html_template = """<!DOCTYPE html>
             },
             {
               role: "IT Director",
-              groupNote: "Longzhong Network Co., Ltd. / GameSparcs (Headquartered in Taichung with offices in Taipei, Los Angeles, Sydney, Malta, Hangzhou, Chengdu / XSGames, Longzhong, Wanguo, Haiyu, VIVIDGAMING, Galaxy, Haotian, Jingqi) Publicly Listed Company",
+              groupNote: "Listed Online Platform Group Co., Ltd. / 線上遊戲平台集團 (Headquartered in Taichung with offices in Taipei, Los Angeles, Sydney, Malta, Hangzhou, Chengdu / XSGames, Listed Online Platform Group, Wanguo, Haiyu, VIVIDGAMING, Galaxy, Haotian, Jingqi) Publicly Listed Company",
               company: "Publicly Listed Global Gaming Platform Operator | Taichung, Taiwan",
               period: "September 2022 – April 2025",
               desc: "Led global cloud architecture, cybersecurity governance, digital-platform resilience, DevOps productivity, and high-availability operations for a publicly listed online platform serving millions of users.",
@@ -755,7 +747,7 @@ html_template = """<!DOCTYPE html>
             },
             {
               role: "IT Director",
-              groupNote: "Hongen Technology (Headquartered in Shenzhen with offices in Hsinchu, Hangzhou, Chengdu / 泓晏科技)",
+              groupNote: "Electronics Manufacturing Group Technology (Headquartered in Shenzhen with offices in Hsinchu, Hangzhou, Chengdu / 電子製造集團)",
               company: "Electronics Manufacturing & Technology Services | Taiwan and China",
               period: "March 2018 – August 2022",
               desc: "Led enterprise IT, cybersecurity, data governance, digital transformation, and multi-site technology operations across Taiwan and China.",
@@ -778,7 +770,7 @@ html_template = """<!DOCTYPE html>
             },
             {
               role: "IT Manager",
-              groupNote: "HyWeb Technology Co., Ltd. (Headquartered in Hsinchu with offices in Taipei, Taichung, Kaohsiung, Thailand, Beijing / 凌網科技、凌網知識) Publicly Listed Company",
+              groupNote: "Enterprise Software Company Co., Ltd. (Headquartered in Hsinchu with offices in Taipei, Taichung, Kaohsiung, Thailand, Beijing / 企業軟體公司、企業軟體公司知識) Publicly Listed Company",
               company: "Publicly Listed IT Services Company | Taiwan, China and Thailand",
               period: "May 2014 – February 2018",
               desc: "Led regional IT operations, service management, data-center strategy, infrastructure governance, and cross-border technology support for offices in Taipei, Hsinchu, Taichung, Beijing, and Thailand.",
@@ -795,7 +787,7 @@ html_template = """<!DOCTYPE html>
             },
             {
               role: "IT Manager / Digital Transformation Lead",
-              groupNote: "Kuang Nan Group / Fengchen Group – Aiju Computer (Headquartered in Taichung with offices in Taipei, Shenzhen, Shanghai, Zhangjiagang ) Publicly Listed Company",
+              groupNote: "Electronics Manufacturing Group Group / Fengchen Group – Aiju Computer (Headquartered in Taichung with offices in Taipei, Shenzhen, Shanghai, Zhangjiagang ) Publicly Listed Company",
               company: "Retail, Distribution & Technology Services Group | Taiwan and China",
               period: "July 2011 – April 2014",
               desc: "Led enterprise-system integration, business-data governance, and digital transformation during merger-and-acquisition activities for a retail and distribution group.",
@@ -811,7 +803,7 @@ html_template = """<!DOCTYPE html>
             },
             {
               role: "IT Manager",
-              groupNote: "Borland (美商 寶藍) Multinational Company",
+              groupNote: "美商企業軟體公司 (美商 寶藍) Multinational Company",
               company: "Multinational Software Company | Taiwan and China",
               period: "March 2008 – June 2011",
               desc: "Built cross-border IT collaboration platforms, high-availability enterprise systems, infrastructure services, and data-protection capabilities for Taiwan and China R&D and operations teams.",
@@ -823,7 +815,7 @@ html_template = """<!DOCTYPE html>
             },
             {
               role: "IT Manager",
-              groupNote: "Sybase (美商 賽貝斯) Multinational Company",
+              groupNote: "美商資料庫軟體公司 (美商 美商資料庫軟體公司) Multinational Company",
               company: "Multinational Database and Enterprise Software Vendor | Asia-Pacific",
               period: "August 2002 – February 2008",
               desc: "Led Asia-Pacific data-center consolidation, infrastructure standardization, database availability, regional IT operations, and mission-critical support for telecommunications and financial-services customers.",
@@ -855,19 +847,19 @@ html_template = """<!DOCTYPE html>
           edu: [
             {
               degree: "Ph.D. in Information Technology Management",
-              school: "Chaoyang University of Technology, College of Informatics",
+              school: ", College of Informatics",
               period: "September 2009 – June 2013",
               desc: "Research interests: Cybersecurity governance, cloud security, AI governance, data governance, software engineering, DevSecOps, and digital transformation strategy."
             },
             {
               degree: "Master of Science in Information Science",
-              school: "National Chung Hsing University, Institute of Computer Science",
+              school: ", Institute of Computer Science",
               period: "September 2004 – June 2006",
               desc: "Focus areas: Modern cryptography, data mining, data governance, software engineering, systems analysis, and enterprise information systems."
             },
             {
               degree: "Bachelor of Computer Science",
-              school: "National Chung Hsing University, Department of Computer Science",
+              school: ", Department of Computer Science",
               period: "September 2000 – June 2004",
               desc: "Focus areas: Software development lifecycle, software engineering, systems analysis, enterprise architecture, and application development."
             }
@@ -912,7 +904,7 @@ html_template = """<!DOCTYPE html>
             {
               type: "media",
               title: "Google Cloud Official Global Customer Success Story",
-              topic: "GameSparcs Transforms Gaming Experience with GKE & Multi-Cloud",
+              topic: "線上遊戲平台集團 Transforms Gaming Experience with GKE & Multi-Cloud",
               orgDate: "Google Cloud APAC Video | March 2024",
               desc: "Featured in official video case study on deploying Kubernetes/GKE multi-zone architecture achieving 100% Zero Outage during peak traffic spikes.",
               url: "https://youtu.be/_kTZSZ_0lNE?si=CT2lo8c4IF0zI1Ki",
@@ -957,7 +949,7 @@ html_template = """<!DOCTYPE html>
             {
               type: "media",
               title: "iThome Tech Feature Report",
-              topic: "GameSparcs Builds High-Performance Gaming Data Platform with Atlas",
+              topic: "線上遊戲平台集團 Builds High-Performance Gaming Data Platform with Atlas",
               orgDate: "iThome Computer Daily | September 2024",
               desc: "Full-page technology feature highlighting Howard Liao's data platform architecture delivering 99.995% availability for global operations.",
               url: "https://www.ithome.com.tw/pr/163534",
@@ -968,7 +960,7 @@ html_template = """<!DOCTYPE html>
               title: "DIGITIMES Tech News Feature",
               topic: "MongoDB 8.0 Launch: Powering Enterprise Generative AI Adoption",
               orgDate: "DIGITIMES Tech News | September 2024",
-              desc: "News coverage citing GameSparcs architecture cases in generative AI and real-time database workloads.",
+              desc: "News coverage citing 線上遊戲平台集團 architecture cases in generative AI and real-time database workloads.",
               url: "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000704377_KI14VVDK6CQ8TB8OXC3GJ",
               image: null
             },
@@ -983,9 +975,9 @@ html_template = """<!DOCTYPE html>
             },
             {
               type: "csr",
-              title: "Cancer NoNo Foundation Board Member & CIO",
+              title: "Public Welfare Foundation Board Member & CIO",
               topic: "Digital Philanthropy, Children Health & Healthcare Security",
-              orgDate: "Cancer NoNo Foundation (CSR) | 2022 – Present",
+              orgDate: "Public Welfare Foundation (CSR) | 2022 – Present",
               desc: "Serving as Board Director and CIO, leading CSR digital initiatives, children dietary education, and secure medical IT platforms.",
               url: "https://www.cancer-nono.org.tw/web/about/page.php?lang=zh_tw&scid=7&sid=5",
               image: null
@@ -999,14 +991,14 @@ html_template = """<!DOCTYPE html>
 
 As a CISO-level technology executive with over 27 years of enterprise IT leadership, 15 years of cybersecurity depth, and more than a decade steering cybersecurity strategy across publicly listed, multinational, and regulated environments, I offer a proven blend of board-level governance and hands-on technical architecture.
 
-Throughout my executive career, I have specialized in turning cybersecurity from a cost center into a strategic business enabler. At GameSparcs and multinational groups, I architected GKE-centered multi-cloud environments delivering 100% Zero Outage, established ISO 27001 / NIST CSF frameworks, reduced major security incidents by 30%, and achieved 30% FinOps cost optimization across multi-million-dollar budgets. Furthermore, I hold ISO 27001 and ISO/IEC 42001 (AI Management System) Lead Auditor credentials, enabling forward-looking governance over generative AI, data protection, and enterprise Zero Trust transformation.
+Throughout my executive career, I have specialized in turning cybersecurity from a cost center into a strategic business enabler. At 線上遊戲平台集團 and multinational groups, I architected GKE-centered multi-cloud environments delivering 100% Zero Outage, established ISO 27001 / NIST CSF frameworks, reduced major security incidents by 30%, and achieved 30% FinOps cost optimization across multi-million-dollar budgets. Furthermore, I hold ISO 27001 and ISO/IEC 42001 (AI Management System) Lead Auditor credentials, enabling forward-looking governance over generative AI, data protection, and enterprise Zero Trust transformation.
 
 I lead with a pragmatic, risk-based approach—aligning security posture with business agility, ROI/TCO, and operational resilience. I look forward to bringing this strategic leadership and execution capability to your esteemed organization.
 
 Sincerely,
 Howard Liao, Ph.D.
 Group Chief Information Security Officer (CISO)
-Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
+Mobile:  | Email: Liao.Howard@gmail.com`
         }
       },
 
@@ -1147,7 +1139,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
           items: [
             {
               role: "集團副總 暨 資安與數位轉型負責人 (Vice President)",
-              groupNote: "(高雄、上海、台北 / 盛欣、盛碁網絡/中國 波克/台北 芬格國際有限公司) 上市櫃公司 關聯集團",
+              groupNote: "(高雄、上海、台北 / 線上遊戲平台集團、盛碁網絡/中國 波克/台北 芬格國際有限公司) 上市櫃公司 關聯集團",
               company: "跨國集團 | 台灣 | 多據點運營",
               period: "2025.05 – 至今",
               desc: "以 CISO 級別角色主導全集團資訊安全戰略、多雲與基礎架構治理、企業營運韌性及 AI 治理，橫跨多個事業群與跨國營運據點。",
@@ -1171,7 +1163,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               role: "資訊處長 / IT Director",
-              groupNote: "隆中網絡股份有限公司 / GameSparcs (總部在台中，並在台北、洛杉磯、雪梨、馬爾他、杭州與成都設有據點 / 向上國際XSGames、隆中網絡、萬國遊戲、海淯遊戲、VIVIDGAMING、銀河網絡、浩天遊戲、晶綺科技) 上市櫃公司",
+              groupNote: "上市櫃網路平台集團 / 線上遊戲平台集團 (總部在台中，並在台北、洛杉磯、雪梨、馬爾他、杭州與成都設有據點 / 線上遊戲平台集團XSGames、上市櫃網路平台集團、萬國遊戲、海淯遊戲、VIVIDGAMING、銀河網絡、浩天遊戲、晶綺科技) 上市櫃公司",
               company: "上市櫃全球線上娛樂與遊戲平台營運商 | 台中, 台灣",
               period: "2022.09 – 2025.04",
               desc: "主導全球雲端架構、資安治理、數位平台韌性、DevOps 效能與高可用性維運，支撐服務全球數百萬玩家之上市櫃線上平台。",
@@ -1195,7 +1187,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               role: "資訊處長 / IT Director",
-              groupNote: "泓晏科技 (總部在深圳，並在新竹、杭州與成都設有據點)",
+              groupNote: "電子製造集團 (總部在深圳，並在新竹、杭州與成都設有據點)",
               company: "電子製造與高科技技術服務集團 | 台灣 與 中國大陸",
               period: "2018.03 – 2022.08",
               desc: "統領企業 IT、資訊安全、數據治理、數位轉型及跨越台灣與中國大陸之多廠區多據點科技營運體系。",
@@ -1218,7 +1210,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               role: "資訊部經理 / IT Manager",
-              groupNote: "凌網科技股份有限公司 (總部在新竹，並在台北、台中、高雄、泰國、北京設有據點 / 凌網科技、凌網知識) 上市櫃公司",
+              groupNote: "企業軟體公司股份有限公司 (總部在新竹，並在台北、台中、高雄、泰國、北京設有據點 / 企業軟體公司、企業軟體公司知識) 上市櫃公司",
               company: "上市櫃大型資訊服務集團 | 台灣、中國大陸 與 泰國",
               period: "2014.05 – 2018.02",
               desc: "負責亞太區 IT 維運、服務管理 (ITSM)、資料中心戰略、基礎架構治理與跨越台北、新竹、台中、北京與泰國之跨境技術支援。",
@@ -1235,7 +1227,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               role: "資訊部經理 / 數位轉型負責人",
-              groupNote: "光男集團 / 峰晨集團 – 艾鉅電腦 (總部在台中，並在台北、深圳、上海、張家港設有據點 ) 上市櫃公司",
+              groupNote: "電子製造集團 / 峰晨集團 – 艾鉅電腦 (總部在台中，並在台北、深圳、上海、張家港設有據點 ) 上市櫃公司",
               company: "零售通路、供應鏈物流與科技服務集團 | 台灣 與 中國大陸",
               period: "2011.07 – 2014.04",
               desc: "於零售與流通集團併購期間，主導企業核心系統整合、商業數據治理與數位轉型推動。",
@@ -1251,7 +1243,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               role: "資訊部經理 / IT Manager",
-              groupNote: "美商寶藍 (Borland Taiwan) 跨國外商公司",
+              groupNote: "美商寶藍 (美商企業軟體公司 Taiwan) 跨國外商公司",
               company: "跨國軟體與生命週期管理外商集團 | 台灣 與 中國大陸",
               period: "2008.03 – 2011.06",
               desc: "為台灣與中國大陸研發及營運團隊建構跨國 IT 協作平台、高可用企業系統、基礎架構服務與數據保護機制。",
@@ -1263,7 +1255,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               role: "資訊部經理 / IT Manager",
-              groupNote: "美商賽貝斯 (Sybase) 跨國外商公司",
+              groupNote: "美商美商資料庫軟體公司 (美商資料庫軟體公司) 跨國外商公司",
               company: "跨國頂級資料庫與企業軟體外商集團 | 亞太區",
               period: "2002.08 – 2008.02",
               desc: "主導亞太區資料中心整併、基礎架構標準化、高可用資料庫架構、區域 IT 維運，並為電信與金融級客戶提供關鍵任務技術支援。",
@@ -1295,19 +1287,19 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
           edu: [
             {
               degree: "資訊科技管理 博士 (Ph.D. in IT Management)",
-              school: "朝陽科技大學 資訊科技管理研究所 (College of Informatics)",
+              school: "資訊科技管理博士 (College of Informatics)",
               period: "2009.09 – 2013.06",
               desc: "研究領域：資訊安全治理、雲端安全、AI 治理、數據治理、軟體工程、DevSecOps 與企業數位轉型戰略。"
             },
             {
               degree: "資訊科學 碩士 (Master of Science in Information Science)",
-              school: "國立中興大學 資訊科學與工程研究所",
+              school: "資訊科學碩士 資訊科學與工程研究所",
               period: "2004.09 – 2006.06",
               desc: "專注領域：現代密碼學 (Modern Cryptography)、資料探勘、數據治理、軟體工程、系統分析與企業資訊系統架構。"
             },
             {
               degree: "資訊科學與工程 學士 (Bachelor of Computer Science)",
-              school: "國立中興大學 資訊科學與工程學系",
+              school: "資訊科學碩士 資訊科學與工程學系",
               period: "2000.09 – 2004.06",
               desc: "專注領域：軟體開發生命週期 (SDLC)、軟體工程、系統分析、企業架構與應用程式開發。"
             }
@@ -1352,7 +1344,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             {
               type: "media",
               title: "Google Cloud 官方全球客戶成功案例影音專訪",
-              topic: "隆中網絡運用 GKE 與多雲架構顛覆全球玩家遊戲體驗",
+              topic: "上市櫃網路平台集團運用 GKE 與多雲架構顛覆全球玩家遊戲體驗",
               orgDate: "Google Cloud APAC 官方專訪 (YouTube) | 2024.03",
               desc: "接受 Google Cloud 官方採訪，深入解析如何運用 GKE 多雲架構與自動擴縮容技術，支撐全球百萬級高併發手遊連線營運，創下 100% Zero Outage 零停機紀錄。",
               url: "https://youtu.be/_kTZSZ_0lNE?si=CT2lo8c4IF0zI1Ki",
@@ -1388,7 +1380,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             {
               type: "media",
               title: "CIO Taiwan 官方專訪封面報導",
-              topic: "【專訪】隆中網絡 GameSparcs IT Director Howard Liao | 善用公有雲服務 搶攻全球遊戲商機",
+              topic: "【專訪】上市櫃網路平台集團 線上遊戲平台集團 IT Director Howard Liao | 善用公有雲服務 搶攻全球遊戲商機",
               orgDate: "CIO Taiwan 雜誌 (採訪／施鑫澤‧文／林裕洋‧刊期／2024.05) | 2024.05",
               desc: "CIO Taiwan 總編輯專題專訪，實名刊登 Howard Liao, PhD 廖博士之多雲架構佈局，深入剖析採用多雲網路 (MCN) 與 Kubernetes 原生架構橫跨公有雲與邊緣運算，強化全球發行競爭力與 FinOps 降本 30%。",
               url: "https://www.cio.com.tw/interview-howard-liao-online-gamesparcs-it-director/",
@@ -1397,7 +1389,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             {
               type: "media",
               title: "iThome 電腦報專題企劃實名報導",
-              topic: "【iThome 專題企劃】隆中網絡運用 MongoDB Atlas 建構遊戲資料管理平台，打造全方位休閒娛樂平台",
+              topic: "【iThome 專題企劃】上市櫃網路平台集團運用 MongoDB Atlas 建構遊戲資料管理平台，打造全方位休閒娛樂平台",
               orgDate: "iThome 電腦報官方專題企劃 | 2024.09",
               desc: "技術專題企劃實名專訪廖倫豪博士，闡述以 MongoDB Atlas 建置多區域即時數據中台，兼具 99.995% 高可用性與高擴展性，成功支撐全球跨區高併發讀寫需求。",
               url: "https://www.ithome.com.tw/pr/163534",
@@ -1406,9 +1398,9 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             {
               type: "media",
               title: "DIGITIMES 科技網深度報導",
-              topic: "MongoDB 8.0 問世，助企業接軌生成式 AI (隆中網絡等企業案例)",
+              topic: "MongoDB 8.0 問世，助企業接軌生成式 AI (上市櫃網路平台集團等企業案例)",
               orgDate: "DIGITIMES 科技網 | 2024.09",
-              desc: "DIGITIMES 深度報導 MongoDB 8.0 發表會，實名收錄隆中網絡技術團隊架構分享與 AI 數據治理之成功應用案例。",
+              desc: "DIGITIMES 深度報導 MongoDB 8.0 發表會，實名收錄上市櫃網路平台集團技術團隊架構分享與 AI 數據治理之成功應用案例。",
               url: "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000704377_KI14VVDK6CQ8TB8OXC3GJ",
               image: null
             },
@@ -1423,9 +1415,9 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               type: "csr",
-              title: "財團法人康善基金會 (Cancer NoNo Foundation) 董事 兼 資訊長",
+              title: "財團法人公益基金會 (Public Welfare Foundation) 董事 兼 資訊長",
               topic: "推動兒童健康飲食教育、便當童話劇與醫療資訊安全數位公益",
-              orgDate: "財團法人康善基金會 (CSR 永續公益) | 2022 – 至今",
+              orgDate: "財團法人公益基金會 (CSR 永續公益) | 2022 – 至今",
               desc: "擔任基金會董事兼資訊長，推動兒童健康飲食教育、便當童話劇、數位公益與醫療資訊安全系統整合，落實企業社會責任 (CSR) 與數位治理。",
               url: "https://www.cancer-nono.org.tw/web/about/page.php?lang=zh_tw&scid=7&sid=5",
               image: null
@@ -1448,7 +1440,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
 謹致
 廖倫豪 博士 (Howard Liao, Ph.D.)
 集團資安長 暨 科技副總 (Group CISO)
-聯絡電話：+886-975-323161 | 電子郵件：Liao.Howard@gmail.com`
+聯絡 | 電子郵件：Liao.Howard@gmail.com`
         }
       },
 
@@ -1589,7 +1581,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
           items: [
             {
               role: "副社長 兼 グループセキュリティ・DX統括 (Vice President)",
-              groupNote: "(高雄・上海・台北 / 盛欣・盛碁ネットワーク / 中国Poker City / 台北Finger International) 上場関連グループ",
+              groupNote: "(高雄・上海・台北 / 線上遊戲平台集團・盛碁ネットワーク / 中国Poker City / 台北Finger International) 上場関連グループ",
               company: "多国籍インターネット・デジタルプラットフォームグループ | 台湾・海外拠点",
               period: "2025年5月 – 現在",
               desc: "CISOレベルの役割として、複数事業部門および海外拠点におけるグループ全体のサイバーセキュリティ戦略、マルチクラウド統治、レジリエンス、AIガバナンスを統括。",
@@ -1613,7 +1605,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               role: "IT Director (情報技術統括部長)",
-              groupNote: "Longzhong Network Co., Ltd. / GameSparcs (台中本社、台北・ロサンゼルス・シドニー・マルタ・杭州・成都拠点 / XSGames, Longzhong, Wanguo, Haiyu, VIVIDGAMING, Galaxy, Haotian, Jingqi) 台湾上場企業",
+              groupNote: "Listed Online Platform Group Co., Ltd. / 線上遊戲平台集團 (台中本社、台北・ロサンゼルス・シドニー・マルタ・杭州・成都拠点 / XSGames, Listed Online Platform Group, Wanguo, Haiyu, VIVIDGAMING, Galaxy, Haotian, Jingqi) 台湾上場企業",
               company: "グローバルオンラインゲーム・エンターテインメントプラットフォーム上場企業 | 台中, 台湾",
               period: "2022年9月 – 2025年4月",
               desc: "世界数百万のユーザーを支える上場プラットフォームにおいて、グローバルクラウドアーキテクチャ、セキュリティ統治、プラットフォーム復原力、DevOps生産性、高可用性運用を主導。",
@@ -1637,7 +1629,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               role: "IT Director (情報システム責任者)",
-              groupNote: "Hongen Technology (深セン本社、新竹・杭州・成都拠点 / 泓晏科技)",
+              groupNote: "Electronics Manufacturing Group Technology (深セン本社、新竹・杭州・成都拠点 / 電子製造集團)",
               company: "電子機器製造 & ハイテクサービス企業 | 台湾・中国",
               period: "2018年3月 – 2022年8月",
               desc: "台湾および中国本土の複数拠点にまたがる企業IT、セキュリティ、データガバナンス、DX、工場インフラ運用を統括。",
@@ -1660,7 +1652,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               role: "IT Manager (IT部門マネージャー)",
-              groupNote: "HyWeb Technology Co., Ltd. (新竹本社、台北・台中・高雄・タイ・北京拠点 / 凌網科技) 台湾上場企業",
+              groupNote: "Enterprise Software Company Co., Ltd. (新竹本社、台北・台中・高雄・タイ・北京拠点 / 企業軟體公司) 台湾上場企業",
               company: "上場大手ITサービス企業 | 台湾・中国・タイ",
               period: "2014年5月 – 2018年2月",
               desc: "台北、新竹、台中、北京、タイ拠点における地域IT運用、ITSMサービス管理、データセンター戦略、クロスボーダー技術支援を統括。",
@@ -1677,7 +1669,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               role: "IT Manager / DX推進責任者",
-              groupNote: "Kuang Nan Group / Fengchen Group – Aiju Computer (台中本社、台北・深セン・上海・張家港拠点 ) 上場企業",
+              groupNote: "Electronics Manufacturing Group Group / Fengchen Group – Aiju Computer (台中本社、台北・深セン・上海・張家港拠点 ) 上場企業",
               company: "小売・流通・サプライチェーン & ITサービスグループ | 台湾・中国",
               period: "2011年7月 – 2014年4月",
               desc: "M&A局面における基幹システム統合、ビジネスデータガバナンス、全社デジタル変革を主導。",
@@ -1693,7 +1685,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               role: "IT Manager",
-              groupNote: "Borland Taiwan (米商ポーランド)",
+              groupNote: "美商企業軟體公司 Taiwan (米商ポーランド)",
               company: "世界的ソフトウェア & アプリケーション開発ベンダー | 台湾・中国",
               period: "2008年3月 – 2011年6月",
               desc: "台湾・中国のR&Dおよび事業組織向けに、越境IT協調基盤、高可用性基幹システム、データ保護環境を構築。",
@@ -1705,7 +1697,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               role: "IT Manager",
-              groupNote: "Sybase (米商サイベース)",
+              groupNote: "美商資料庫軟體公司 (米商サイベース)",
               company: "世界的データベース & エンタープライズソフトウェアベンダー | アジア太平洋",
               period: "2002年8月 – 2008年2月",
               desc: "アジア太平洋地域のデータセンター統合、インフラ標準化、高可用性DB運用、通信・金融顧客向けミッションクリティカル支援を統括。",
@@ -1737,7 +1729,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
           edu: [
             {
               degree: "情報技術管理 博士 (Ph.D. in IT Management)",
-              school: "朝陽科技大学 情報技術管理研究所 (College of Informatics)",
+              school: "資訊科技管理博士科技大学 情報技術管理研究所 (College of Informatics)",
               period: "2009年9月 – 2013年6月",
               desc: "研究分野：サイバーセキュリティ統治、クラウドセキュリティ、AIガバナンス、データガバナンス、ソフトウェア工学、DevSecOps、DX戦略。"
             },
@@ -1794,7 +1786,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             {
               type: "media",
               title: "Google Cloud 公式グローバル導入事例 (ビデオ取材)",
-              topic: "GameSparcs：GKEとマルチクラウドで世界のプレイヤー体験を革新",
+              topic: "線上遊戲平台集團：GKEとマルチクラウドで世界のプレイヤー体験を革新",
               orgDate: "Google Cloud APAC 公式ビデオ取材 | 2024年3月",
               desc: "Google Cloud公式取材において、GKE自動スケーリングと高可用構成により、ピーク時にも障害ゼロ(100% Zero Outage)を達成したアーキテクチャを解説。",
               url: "https://youtu.be/_kTZSZ_0lNE?si=CT2lo8c4IF0zI1Ki",
@@ -1850,7 +1842,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
               title: "DIGITIMES 科技網 報道",
               topic: "MongoDB 8.0 発表：企業の生成AI導入を加速する成功事例",
               orgDate: "DIGITIMES 科技網 | 2024年9月",
-              desc: "MongoDB 8.0発表会報道において、GameSparcsのAIデータ基盤および高並行処理アーキテクチャ事例が紹介。",
+              desc: "MongoDB 8.0発表会報道において、線上遊戲平台集團のAIデータ基盤および高並行処理アーキテクチャ事例が紹介。",
               url: "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000704377_KI14VVDK6CQ8TB8OXC3GJ",
               image: null
             },
@@ -1865,9 +1857,9 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
             },
             {
               type: "csr",
-              title: "財団法人康善基金会 (Cancer NoNo Foundation) 理事 兼 CIO",
+              title: "財団法人公益基金會基金会 (Public Welfare Foundation) 理事 兼 CIO",
               topic: "子どもの健康教育、食育劇、医療ITセキュリティのデジタル公益",
-              orgDate: "財団法人康善基金会 (CSR活動) | 2022年 – 現在",
+              orgDate: "財団法人公益基金會基金会 (CSR活動) | 2022年 – 現在",
               desc: "理事兼CIOとして、子どもの健康的な食育啓発、医療情報システムのセキュア連携、デジタル公益活動を推進し、企業の社会的責任(CSR)を実践。",
               url: "https://www.cancer-nono.org.tw/web/about/page.php?lang=zh_tw&scid=7&sid=5",
               image: null
@@ -1891,7 +1883,7 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
 
 廖倫豪 博士 (Howard Liao, Ph.D.)
 グループ最高情報セキュリティ責任者 (Group CISO)
-電話：+886-975-323161 | メール：Liao.Howard@gmail.com`
+ | メール：Liao.Howard@gmail.com`
         }
       }
     };
@@ -2103,10 +2095,10 @@ Mobile: +886-975-323161 | Email: Liao.Howard@gmail.com`
     }
 
     // Initialize Language & Theme on Page Load
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded',  => {
       const savedTheme = localStorage.getItem('theme') || 'dark';
       if (savedTheme === 'light') {
-        toggleTheme();
+        toggleTheme;
       }
       setLang('en');
     });

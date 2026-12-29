@@ -3,7 +3,7 @@ import re
 target_file = "/Users/howardliao/Desktop/Howard/Howard_CISO/index.html"
 
 with open(target_file, "r", encoding="utf-8") as f:
-    html = f.read()
+    html = f.read
 
 # 1. Remove the floating status badge under the photo
 # Find `<div class="absolute -bottom-3 inset-x-0 flex justify-center">...</div>`
@@ -44,7 +44,7 @@ profile_icons_js = """
 # Replace Profile Paragraphs rendering block
 html = re.sub(
     r'// Update Profile Paragraphs with Icons.*?pContainer\.innerHTML = d\.profile\.paragraphs\.map\(.*?\)\.join\(\'\'\);',
-    profile_icons_js.strip(),
+    profile_icons_js.strip,
     html,
     flags=re.DOTALL
 )

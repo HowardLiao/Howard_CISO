@@ -3,7 +3,7 @@ import re
 target_file = "/Users/howardliao/Desktop/Howard/Howard_CISO/index.html"
 
 with open(target_file, "r", encoding="utf-8") as f:
-    html = f.read()
+    html = f.read
 
 # Update Chinese opening text in DATA.zh.hero.leadText and DATA.zh.profile.paragraphs[0]
 old_zh_lead = '"具備 27+ 年企業資訊科技領導力'

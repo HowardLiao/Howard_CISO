@@ -3,7 +3,7 @@ import re
 target_file = "/Users/howardliao/Desktop/Howard/Howard_CISO/index.html"
 
 with open(target_file, "r", encoding="utf-8") as f:
-    html = f.read()
+    html = f.read
 
 # 1. Add root font scaling in style
 style_scale = """
@@ -22,7 +22,7 @@ style_scale = """
     }
 """
 
-html = html.replace("body {\n      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', 'Noto Sans JP', sans-serif;\n    }", style_scale.strip())
+html = html.replace("body {\n      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', 'Noto Sans JP', sans-serif;\n    }", style_scale.strip)
 
 # 2. Update JavaScript rendering templates to use enlarged text classes
 # Replace profile rendering

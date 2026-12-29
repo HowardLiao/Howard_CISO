@@ -20,8 +20,8 @@ COLOR_MUTED = RGBColor(100, 116, 139)     # #64748B Subtitle/Meta Gray
 COLOR_LINK = RGBColor(37, 99, 235)        # #2563EB Blue Link
 FONT_FAMILY = 'Arial'
 
-def create_base_doc():
-    doc = Document()
+def create_base_doc:
+    doc = Document
     for section in doc.sections:
         section.top_margin = Inches(0.7)
         section.bottom_margin = Inches(0.7)
@@ -37,19 +37,19 @@ def set_run_font(run, name=FONT_FAMILY, size=Pt(10), bold=False, italic=False, c
     run.font.bold = bold
     run.font.italic = italic
     run.font.color.rgb = color
-    rPr = run._r.get_or_add_rPr()
+    rPr = run._r.get_or_add_rPr
     rFonts = parse_xml(f'<w:rFonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:ascii="{name}" w:hAnsi="{name}" w:eastAsia="{east_asia}" w:cs="{name}"/>')
     rPr.append(rFonts)
 
 def add_heading_1(doc, text, space_before=14, space_after=4, east_asia="Microsoft JhengHei"):
-    p = doc.add_paragraph()
+    p = doc.add_paragraph
     p.paragraph_format.space_before = Pt(space_before)
     p.paragraph_format.space_after = Pt(space_after)
     p.paragraph_format.keep_with_next = True
     run = p.add_run(text)
     set_run_font(run, size=Pt(13), bold=True, color=COLOR_PRIMARY, east_asia=east_asia)
     
-    pPr = p._p.get_or_add_pPr()
+    pPr = p._p.get_or_add_pPr
     pBdr = parse_xml(
         '<w:pBdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
         '<w:bottom w:val="single" w:sz="12" w:space="3" w:color="1E3A8A"/>'
@@ -59,7 +59,7 @@ def add_heading_1(doc, text, space_before=14, space_after=4, east_asia="Microsof
     return p
 
 def add_subheading(doc, text, space_before=8, space_after=2, color=COLOR_SECONDARY, size=Pt(10.5), east_asia="Microsoft JhengHei"):
-    p = doc.add_paragraph()
+    p = doc.add_paragraph
     p.paragraph_format.space_before = Pt(space_before)
     p.paragraph_format.space_after = Pt(space_after)
     p.paragraph_format.keep_with_next = True
@@ -68,7 +68,7 @@ def add_subheading(doc, text, space_before=8, space_after=2, color=COLOR_SECONDA
     return p
 
 def add_body_p(doc, text, space_before=0, space_after=4, line_spacing=1.15, east_asia="Microsoft JhengHei"):
-    p = doc.add_paragraph()
+    p = doc.add_paragraph
     p.paragraph_format.space_before = Pt(space_before)
     p.paragraph_format.space_after = Pt(space_after)
     p.paragraph_format.line_spacing = line_spacing
@@ -114,7 +114,7 @@ def add_header(doc, name_text, title_text, subtitle_text, contact_text1, contact
     cell_right.vertical_alignment = WD_ALIGN_VERTICAL.TOP
 
     for cell in [cell_left, cell_right]:
-        tcPr = cell._tc.get_or_add_tcPr()
+        tcPr = cell._tc.get_or_add_tcPr
         tcBorders = parse_xml(
             '<w:tcBorders xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
             '<w:top w:val="none"/>'
@@ -129,7 +129,7 @@ def add_header(doc, name_text, title_text, subtitle_text, contact_text1, contact
     p_photo.paragraph_format.space_before = Pt(0)
     p_photo.paragraph_format.space_after = Pt(0)
     if os.path.exists(photo_path):
-        run_photo = p_photo.add_run()
+        run_photo = p_photo.add_run
         run_photo.add_picture(photo_path, width=Inches(1.35))
 
     p_name = cell_right.paragraphs[0]
@@ -138,31 +138,31 @@ def add_header(doc, name_text, title_text, subtitle_text, contact_text1, contact
     run_name = p_name.add_run(name_text)
     set_run_font(run_name, size=Pt(19), bold=True, color=COLOR_PRIMARY, east_asia=east_asia)
 
-    p_title = cell_right.add_paragraph()
+    p_title = cell_right.add_paragraph
     p_title.paragraph_format.space_before = Pt(0)
     p_title.paragraph_format.space_after = Pt(1)
     run_t1 = p_title.add_run(title_text)
     set_run_font(run_t1, size=Pt(11), bold=True, color=COLOR_SECONDARY, east_asia=east_asia)
 
-    p_sub = cell_right.add_paragraph()
+    p_sub = cell_right.add_paragraph
     p_sub.paragraph_format.space_before = Pt(0)
     p_sub.paragraph_format.space_after = Pt(4)
     run_t2 = p_sub.add_run(subtitle_text)
     set_run_font(run_t2, size=Pt(10), bold=True, color=COLOR_SLATE, east_asia=east_asia)
 
-    p_c1 = cell_right.add_paragraph()
+    p_c1 = cell_right.add_paragraph
     p_c1.paragraph_format.space_before = Pt(0)
     p_c1.paragraph_format.space_after = Pt(1)
     r_loc = p_c1.add_run(contact_text1)
     set_run_font(r_loc, size=Pt(9), color=COLOR_SLATE, east_asia=east_asia)
 
-    p_c2 = cell_right.add_paragraph()
+    p_c2 = cell_right.add_paragraph
     p_c2.paragraph_format.space_before = Pt(0)
     p_c2.paragraph_format.space_after = Pt(0)
     r_c2 = p_c2.add_run(contact_text2)
     set_run_font(r_c2, size=Pt(9), color=COLOR_SLATE, east_asia=east_asia)
 
-    p_sep = doc.add_paragraph()
+    p_sep = doc.add_paragraph
     p_sep.paragraph_format.space_before = Pt(6)
     p_sep.paragraph_format.space_after = Pt(0)
 
@@ -170,7 +170,7 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
     if labels is None:
         labels = {"scope": "Leadership Scope", "ach": "Selected Achievements & Impact", "ctx": "Additional Context", "leaving": "Reason for Leaving"}
     
-    p_r = doc.add_paragraph()
+    p_r = doc.add_paragraph
     p_r.paragraph_format.space_before = Pt(10)
     p_r.paragraph_format.space_after = Pt(1)
     p_r.paragraph_format.keep_with_next = True
@@ -178,14 +178,14 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
     set_run_font(r1, size=Pt(11.5), bold=True, color=COLOR_PRIMARY, east_asia=east_asia)
     
     if group_note:
-        p_cn = doc.add_paragraph()
+        p_cn = doc.add_paragraph
         p_cn.paragraph_format.space_before = Pt(0)
         p_cn.paragraph_format.space_after = Pt(1)
         p_cn.paragraph_format.keep_with_next = True
         rcn = p_cn.add_run(group_note)
         set_run_font(rcn, size=Pt(9.5), color=COLOR_SLATE, east_asia=east_asia)
         
-    p_m = doc.add_paragraph()
+    p_m = doc.add_paragraph
     p_m.paragraph_format.space_before = Pt(0)
     p_m.paragraph_format.space_after = Pt(2)
     p_m.paragraph_format.keep_with_next = True
@@ -193,7 +193,7 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
     set_run_font(rm, size=Pt(9.5), bold=True, color=COLOR_SECONDARY, east_asia=east_asia)
     
     if desc:
-        p_sd = doc.add_paragraph()
+        p_sd = doc.add_paragraph
         p_sd.paragraph_format.space_before = Pt(2)
         p_sd.paragraph_format.space_after = Pt(3)
         p_sd.paragraph_format.keep_with_next = True
@@ -201,7 +201,7 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
         set_run_font(rsd, size=Pt(9.5), italic=True, color=COLOR_TEXT, east_asia=east_asia)
         
     if scopes:
-        p_sh = doc.add_paragraph()
+        p_sh = doc.add_paragraph
         p_sh.paragraph_format.space_before = Pt(3)
         p_sh.paragraph_format.space_after = Pt(1)
         p_sh.paragraph_format.keep_with_next = True
@@ -211,7 +211,7 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
             add_bullet(doc, s, space_after=1.5, bold_prefix_colon=False, east_asia=east_asia)
             
     if achs:
-        p_ah = doc.add_paragraph()
+        p_ah = doc.add_paragraph
         p_ah.paragraph_format.space_before = Pt(3)
         p_ah.paragraph_format.space_after = Pt(1)
         p_ah.paragraph_format.keep_with_next = True
@@ -221,7 +221,7 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
             add_bullet(doc, a, space_after=2, bold_prefix_colon=False, east_asia=east_asia)
             
     if add_ctx:
-        p_ch = doc.add_paragraph()
+        p_ch = doc.add_paragraph
         p_ch.paragraph_format.space_before = Pt(3)
         p_ch.paragraph_format.space_after = Pt(1)
         p_ch.paragraph_format.keep_with_next = True
@@ -230,27 +230,27 @@ def add_exp_item(doc, role, group_note, company_line, period, desc, scopes, achs
         add_body_p(doc, add_ctx, space_after=3, east_asia=east_asia)
         
     if leaving:
-        p_lh = doc.add_paragraph()
+        p_lh = doc.add_paragraph
         p_lh.paragraph_format.space_before = Pt(3)
         p_lh.paragraph_format.space_after = Pt(1)
         p_lh.paragraph_format.keep_with_next = True
         rlh = p_lh.add_run(labels["leaving"])
         set_run_font(rlh, size=Pt(9.5), bold=True, color=COLOR_SLATE, east_asia=east_asia)
-        p_l = doc.add_paragraph()
+        p_l = doc.add_paragraph
         p_l.paragraph_format.space_before = Pt(0)
         p_l.paragraph_format.space_after = Pt(4)
         rl = p_l.add_run(leaving)
         set_run_font(rl, size=Pt(9), italic=True, color=COLOR_MUTED, east_asia=east_asia)
 
 def add_media_entry(doc, title, org_date, desc, url=None, image_filename=None, img_width=Inches(3.2), east_asia="Microsoft JhengHei", url_label="🔗 Verified Source / DOI / URL: "):
-    p_t = doc.add_paragraph()
+    p_t = doc.add_paragraph
     p_t.paragraph_format.space_before = Pt(7)
     p_t.paragraph_format.space_after = Pt(1)
     p_t.paragraph_format.keep_with_next = True
     r_t = p_t.add_run(title)
     set_run_font(r_t, size=Pt(10.5), bold=True, color=COLOR_PRIMARY, east_asia=east_asia)
     
-    p_meta = doc.add_paragraph()
+    p_meta = doc.add_paragraph
     p_meta.paragraph_format.space_before = Pt(0)
     p_meta.paragraph_format.space_after = Pt(2)
     p_meta.paragraph_format.keep_with_next = True
@@ -258,7 +258,7 @@ def add_media_entry(doc, title, org_date, desc, url=None, image_filename=None, i
     set_run_font(r_m, size=Pt(9), bold=True, color=COLOR_SECONDARY, east_asia=east_asia)
     
     if desc:
-        p_d = doc.add_paragraph()
+        p_d = doc.add_paragraph
         p_d.paragraph_format.space_before = Pt(0)
         p_d.paragraph_format.space_after = Pt(2)
         p_d.paragraph_format.line_spacing = 1.15
@@ -266,7 +266,7 @@ def add_media_entry(doc, title, org_date, desc, url=None, image_filename=None, i
         set_run_font(r_d, size=Pt(9.5), color=COLOR_TEXT, east_asia=east_asia)
         
     if url:
-        p_u = doc.add_paragraph()
+        p_u = doc.add_paragraph
         p_u.paragraph_format.space_before = Pt(0)
         p_u.paragraph_format.space_after = Pt(3)
         p_u.paragraph_format.keep_with_next = True
@@ -278,33 +278,33 @@ def add_media_entry(doc, title, org_date, desc, url=None, image_filename=None, i
     if image_filename:
         img_path = os.path.join(asset_dir, image_filename)
         if os.path.exists(img_path):
-            p_img = doc.add_paragraph()
+            p_img = doc.add_paragraph
             p_img.paragraph_format.space_before = Pt(2)
             p_img.paragraph_format.space_after = Pt(5)
             p_img.paragraph_format.keep_with_next = True
-            r_img = p_img.add_run()
+            r_img = p_img.add_run
             r_img.add_picture(img_path, width=img_width)
 
 # Load DATA from build_index_html.py
 with open(os.path.join(target_dir, "build_index_html.py"), "r", encoding="utf-8") as f:
-    orig = f.read()
+    orig = f.read
 
 data_idx = orig.find("const DATA = {")
 end_idx = orig.find("    let currentLang = 'en';")
-raw_data_block = orig[data_idx:end_idx].strip()
+raw_data_block = orig[data_idx:end_idx].strip
 
 # We can parse the DATA dictionary via python
 # Or construct clean generators for EN, ZH, JA
 
 # 1. GENERATE ENGLISH (Howard_Liao_CISO_Resume_EN.docx)
-def build_en_docx():
-    doc = create_base_doc()
+def build_en_docx:
+    doc = create_base_doc
     add_header(
         doc,
         name_text="Howard Liao, Ph.D.",
         title_text="Group Chief Information Security Officer (CISO)",
         subtitle_text="Global Cybersecurity, Digital Trust & Resilience",
-        contact_text1="Taiwan (Open to Global Sites)  |  Mobile: +886-975-323161  |  Email: Liao.Howard@gmail.com",
+        contact_text1="Taiwan (Open to Global Sites)  |  Mobile:   |  Email: Liao.Howard@gmail.com",
         contact_text2="LinkedIn: linkedin.com/in/howardliao78  |  Portfolio: https://howardliao.github.io/Howard_CISO/"
     )
     
@@ -383,7 +383,7 @@ def build_en_docx():
     add_exp_item(
         doc,
         role="Vice President / Group Cybersecurity & Digital Transformation Lead",
-        group_note="(Kaohsiung, Shanghai, Taipei / Shengxin, Shengji Network / China Poker City / Taipei Finger International Co., Ltd.) Listed Affiliate Group",
+        group_note="(Kaohsiung, Shanghai, Taipei / Online Gaming Platform Group, Online Gaming Platform Group Network / China Poker City / Taipei Finger International Co., Ltd.) Listed Affiliate Group",
         company_line="Confidential Group | Taiwan | Multi-site Operations",
         period="May 2025 – Present",
         desc="Acting in a CISO-level capacity, leading group cybersecurity strategy, cloud and infrastructure governance, enterprise resilience, and AI governance across multiple business units.",
@@ -406,11 +406,11 @@ def build_en_docx():
         leaving="Seeking a northern Taiwan-based executive opportunity aligned with long-term family, career, and group-level cybersecurity leadership objectives."
     )
 
-    # 2. GameSparcs
+    # 2. 線上遊戲平台集團
     add_exp_item(
         doc,
         role="IT Director",
-        group_note="Longzhong Network Co., Ltd. / GameSparcs (Headquartered in Taichung with offices in Taipei, Los Angeles, Sydney, Malta, Hangzhou, Chengdu / XSGames, Longzhong, Wanguo, Haiyu, VIVIDGAMING, Galaxy, Haotian, Jingqi) Publicly Listed Company",
+        group_note="Listed Online Platform Group Co., Ltd. / 線上遊戲平台集團 (Headquartered in Taichung with offices in Taipei, Los Angeles, Sydney, Malta, Hangzhou, Chengdu / XSGames, Listed Online Platform Group, Wanguo, Haiyu, VIVIDGAMING, Galaxy, Haotian, Jingqi) Publicly Listed Company",
         company_line="Publicly Listed Global Gaming Platform Operator | Taichung, Taiwan",
         period="September 2022 – April 2025",
         desc="Led global cloud architecture, cybersecurity governance, digital-platform resilience, DevOps productivity, and high-availability operations for a publicly listed online platform serving millions of users.",
@@ -433,11 +433,11 @@ def build_en_docx():
         leaving="Seeking a senior cybersecurity leadership role with broader group-level governance responsibility and improved alignment with long-term career and lifestyle objectives."
     )
 
-    # 3. Hongen Technology
+    # 3. Electronics Manufacturing Group Technology
     add_exp_item(
         doc,
         role="IT Director",
-        group_note="Hongen Technology (Headquartered in Shenzhen with offices in Hsinchu, Hangzhou, Chengdu / 泓晏科技)",
+        group_note="Electronics Manufacturing Group Technology (Headquartered in Shenzhen with offices in Hsinchu, Hangzhou, Chengdu / 電子製造集團)",
         company_line="Electronics Manufacturing & Technology Services | Taiwan and China",
         period="March 2018 – August 2022",
         desc="Led enterprise IT, cybersecurity, data governance, digital transformation, and multi-site technology operations across Taiwan and China.",
@@ -459,11 +459,11 @@ def build_en_docx():
         leaving="Following acquisition by a major Chinese conglomerate, pursued opportunities aligned with broader technology and cybersecurity leadership goals."
     )
 
-    # 4. HyWeb
+    # 4. Enterprise Software Company
     add_exp_item(
         doc,
         role="IT Manager",
-        group_note="HyWeb Technology Co., Ltd. (Headquartered in Hsinchu with offices in Taipei, Taichung, Kaohsiung, Thailand, Beijing / 凌網科技、凌網知識) Publicly Listed Company",
+        group_note="Enterprise Software Company Co., Ltd. (Headquartered in Hsinchu with offices in Taipei, Taichung, Kaohsiung, Thailand, Beijing / 企業軟體公司、企業軟體公司知識) Publicly Listed Company",
         company_line="Publicly Listed IT Services Company | Taiwan, China and Thailand",
         period="May 2014 – February 2018",
         desc="Led regional IT operations, service management, data-center strategy, infrastructure governance, and cross-border technology support for offices in Taipei, Hsinchu, Taichung, Beijing, and Thailand.",
@@ -479,11 +479,11 @@ def build_en_docx():
         ]
     )
 
-    # 5. Kuang Nan Group
+    # 5. Electronics Manufacturing Group Group
     add_exp_item(
         doc,
         role="IT Manager / Digital Transformation Lead",
-        group_note="Kuang Nan Group / Fengchen Group – Aiju Computer (Headquartered in Taichung with offices in Taipei, Shenzhen, Shanghai, Zhangjiagang ) Publicly Listed Company",
+        group_note="Electronics Manufacturing Group Group / Fengchen Group – Aiju Computer (Headquartered in Taichung with offices in Taipei, Shenzhen, Shanghai, Zhangjiagang ) Publicly Listed Company",
         company_line="Retail, Distribution & Technology Services Group | Taiwan and China",
         period="July 2011 – April 2014",
         desc="Led enterprise-system integration, business-data governance, and digital transformation during merger-and-acquisition activities for a retail and distribution group.",
@@ -498,11 +498,11 @@ def build_en_docx():
         ]
     )
 
-    # 6. Borland
+    # 6. 美商企業軟體公司
     add_exp_item(
         doc,
         role="IT Manager",
-        group_note="Borland (美商 寶藍) Multinational Company",
+        group_note="美商企業軟體公司 (美商 寶藍) Multinational Company",
         company_line="Multinational Software Company | Taiwan and China",
         period="March 2008 – June 2011",
         desc="Built cross-border IT collaboration platforms, high-availability enterprise systems, infrastructure services, and data-protection capabilities for Taiwan and China R&D and operations teams.",
@@ -514,11 +514,11 @@ def build_en_docx():
         ]
     )
 
-    # 7. Sybase
+    # 7. 美商資料庫軟體公司
     add_exp_item(
         doc,
         role="IT Manager",
-        group_note="Sybase (美商 賽貝斯) Multinational Company",
+        group_note="美商資料庫軟體公司 (美商 美商資料庫軟體公司) Multinational Company",
         company_line="Multinational Database and Enterprise Software Vendor | Asia-Pacific",
         period="August 2002 – February 2008",
         desc="Led Asia-Pacific data-center consolidation, infrastructure standardization, database availability, regional IT operations, and mission-critical support for telecommunications and financial-services customers.",
@@ -547,13 +547,13 @@ def build_en_docx():
 
     add_heading_1(doc, "Academic Education")
     edu_list = [
-        ("Ph.D. in Information Technology Management", "Chaoyang University of Technology, College of Informatics\nSeptember 2009 – June 2013", "Research interests: Cybersecurity governance, cloud security, AI governance, data governance, software engineering, DevSecOps, and digital transformation strategy."),
-        ("Master of Science in Information Science", "National Chung Hsing University, Institute of Computer Science\nSeptember 2004 – June 2006", "Focus areas: Modern cryptography, data mining, data governance, software engineering, systems analysis, and enterprise information systems."),
-        ("Bachelor of Computer Science", "National Chung Hsing University, Department of Computer Science\nSeptember 2000 – June 2004", "Focus areas: Software development lifecycle, software engineering, systems analysis, enterprise architecture, and application development.")
+        ("Ph.D. in Information Technology Management", ", College of Informatics\nSeptember 2009 – June 2013", "Research interests: Cybersecurity governance, cloud security, AI governance, data governance, software engineering, DevSecOps, and digital transformation strategy."),
+        ("Master of Science in Information Science", ", Institute of Computer Science\nSeptember 2004 – June 2006", "Focus areas: Modern cryptography, data mining, data governance, software engineering, systems analysis, and enterprise information systems."),
+        ("Bachelor of Computer Science", ", Department of Computer Science\nSeptember 2000 – June 2004", "Focus areas: Software development lifecycle, software engineering, systems analysis, enterprise architecture, and application development.")
     ]
     for d, s, desc in edu_list:
         add_subheading(doc, d, size=Pt(10.5))
-        p = doc.add_paragraph()
+        p = doc.add_paragraph
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(1)
         p.paragraph_format.keep_with_next = True
@@ -577,27 +577,27 @@ def build_en_docx():
     add_subheading(doc, "3. Media Coverage & Technical Features", size=Pt(11))
     add_media_entry(doc, "CIO Taiwan Magazine Cover Feature Interview", "CIO Taiwan Magazine (Issue 2024.05) | May 2024", "In-depth interview by Editor-in-Chief on Multi-Cloud Networking (MCN), Kubernetes native architecture, and FinOps cost optimization.", url="https://www.cio.com.tw/interview-howard-liao-online-gamesparcs-it-director/", image_filename="2024_CIO報導.png", img_width=Inches(3.0))
     add_media_entry(doc, "iThome Tech Feature Report", "iThome Computer Daily | September 2024", "Full-page technology feature highlighting Howard Liao's data platform architecture delivering 99.995% availability for global operations.", url="https://www.ithome.com.tw/pr/163534", image_filename="IThome_MangoDB.png", img_width=Inches(3.2))
-    add_media_entry(doc, "DIGITIMES Tech News Feature: MongoDB 8.0 Launch", "DIGITIMES Tech News | September 2024", "News coverage citing GameSparcs architecture cases in generative AI and real-time database workloads.", url="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000704377_KI14VVDK6CQ8TB8OXC3GJ")
+    add_media_entry(doc, "DIGITIMES Tech News Feature: MongoDB 8.0 Launch", "DIGITIMES Tech News | September 2024", "News coverage citing 線上遊戲平台集團 architecture cases in generative AI and real-time database workloads.", url="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000704377_KI14VVDK6CQ8TB8OXC3GJ")
 
     add_subheading(doc, "4. Awards & Community Leadership", size=Pt(11))
     add_bullet(doc, "Cloud Architecture Excellence Award — Recognized for a GKE-based multi-cloud architecture delivering high availability, operational resilience, and approximately 30% cloud-cost optimization.", bold_prefix_colon=False)
     add_bullet(doc, "Keynote speaker at cybersecurity summits, sharing practical experience in hybrid-cloud security, Zero Trust implementation, ISO 27001, ISO/IEC 42001, cybersecurity governance, and digital resilience.", bold_prefix_colon=False)
     add_bullet(doc, "Invited speaker at CIO academies and technology communities on multi-cloud governance, AI governance, enterprise digital transformation, and cybersecurity strategy.", bold_prefix_colon=False)
-    add_media_entry(doc, "Cancer NoNo Foundation Board Member & CIO", "Cancer NoNo Foundation (CSR) | 2022 – Present", "Serving as Board Director and CIO, leading CSR digital initiatives, children dietary education, and secure medical IT platforms.", url="https://www.cancer-nono.org.tw/web/about/page.php?lang=zh_tw&scid=7&sid=5")
+    add_media_entry(doc, "Public Welfare Foundation Board Member & CIO", "Public Welfare Foundation (CSR) | 2022 – Present", "Serving as Board Director and CIO, leading CSR digital initiatives, children dietary education, and secure medical IT platforms.", url="https://www.cancer-nono.org.tw/web/about/page.php?lang=zh_tw&scid=7&sid=5")
 
     out_file = os.path.join(target_dir, "Howard_Liao_CISO_Resume_EN.docx")
     doc.save(out_file)
     print(f"Generated: {out_file}")
 
 # 2. GENERATE TRADITIONAL CHINESE (Howard_Liao_CISO_Resume_ZH.docx)
-def build_zh_docx():
-    doc = create_base_doc()
+def build_zh_docx:
+    doc = create_base_doc
     add_header(
         doc,
         name_text="廖倫豪 博士 (Howard Liao, Ph.D.)",
         title_text="集團資安長 暨 科技副總 (Group CISO)",
         subtitle_text="全球資安治理、數位信任與架構韌性 (對 董事會、董事長、總經理、CEO 專用履歷)",
-        contact_text1="台灣 (支援全球跨國據點)  |  行動電話：+886-975-323161  |  電子郵件：Liao.Howard@gmail.com",
+        contact_text1="台灣 (支援全球跨國據點)  |  行動  |  電子郵件：Liao.Howard@gmail.com",
         contact_text2="LinkedIn 領英：linkedin.com/in/howardliao78  |  作品集網站：https://howardliao.github.io/Howard_CISO/",
         east_asia="Microsoft JhengHei"
     )
@@ -678,7 +678,7 @@ def build_zh_docx():
     add_exp_item(
         doc,
         role="集團副總 暨 資安與數位轉型負責人 (Vice President)",
-        group_note="(高雄、上海、台北 / 盛欣、盛碁網絡/中國 波克/台北 芬格國際有限公司) 上市櫃公司 關聯集團",
+        group_note="(高雄、上海、台北 / 線上遊戲平台集團、盛碁網絡/中國 波克/台北 芬格國際有限公司) 上市櫃公司 關聯集團",
         company_line="跨國集團 | 台灣 | 多據點運營",
         period="2025.05 – 至今",
         desc="以 CISO 級別角色主導全集團資訊安全戰略、多雲與基礎架構治理、企業營運韌性及 AI 治理，橫跨多個事業群與跨國營運據點。",
@@ -702,11 +702,11 @@ def build_zh_docx():
         labels=zh_labels
     )
 
-    # 2. 隆中網絡
+    # 2. 上市櫃網路平台集團
     add_exp_item(
         doc,
         role="資訊處長 / IT Director",
-        group_note="隆中網絡股份有限公司 / GameSparcs (總部在台中，並在台北、洛杉磯、雪梨、馬爾他、杭州與成都設有據點 / 向上國際XSGames、隆中網絡、萬國遊戲、海淯遊戲、VIVIDGAMING、銀河網絡、浩天遊戲、晶綺科技) 上市櫃公司",
+        group_note="上市櫃網路平台集團 / 線上遊戲平台集團 (總部在台中，並在台北、洛杉磯、雪梨、馬爾他、杭州與成都設有據點 / 線上遊戲平台集團XSGames、上市櫃網路平台集團、萬國遊戲、海淯遊戲、VIVIDGAMING、銀河網絡、浩天遊戲、晶綺科技) 上市櫃公司",
         company_line="上市櫃全球線上娛樂與遊戲平台營運商 | 台中, 台灣",
         period="2022.09 – 2025.04",
         desc="主導全球雲端架構、資安治理、數位平台韌性、DevOps 效能與高可用性維運，支撐服務全球數百萬玩家之上市櫃線上平台。",
@@ -730,11 +730,11 @@ def build_zh_docx():
         labels=zh_labels
     )
 
-    # 3. 泓晏科技
+    # 3. 電子製造集團
     add_exp_item(
         doc,
         role="資訊處長 / IT Director",
-        group_note="泓晏科技 (總部在深圳，並在新竹、杭州與成都設有據點)",
+        group_note="電子製造集團 (總部在深圳，並在新竹、杭州與成都設有據點)",
         company_line="電子製造與高科技技術服務集團 | 台灣 與 中國大陸",
         period="2018.03 – 2022.08",
         desc="統領企業 IT、資訊安全、數據治理、數位轉型及跨越台灣與中國大陸之多廠區多據點科技營運體系。",
@@ -757,11 +757,11 @@ def build_zh_docx():
         labels=zh_labels
     )
 
-    # 4. 凌網科技
+    # 4. 企業軟體公司
     add_exp_item(
         doc,
         role="資訊部經理 / IT Manager",
-        group_note="凌網科技股份有限公司 (總部在新竹，並在台北、台中、高雄、泰國、北京設有據點 / 凌網科技、凌網知識) 上市櫃公司",
+        group_note="企業軟體公司股份有限公司 (總部在新竹，並在台北、台中、高雄、泰國、北京設有據點 / 企業軟體公司、企業軟體公司知識) 上市櫃公司",
         company_line="上市櫃大型資訊服務集團 | 台灣、中國大陸 與 泰國",
         period="2014.05 – 2018.02",
         desc="負責亞太區 IT 維運、服務管理 (ITSM)、資料中心戰略、基礎架構治理與跨越台北、新竹、台中、北京與泰國之跨境技術支援。",
@@ -778,11 +778,11 @@ def build_zh_docx():
         labels=zh_labels
     )
 
-    # 5. 光男集團
+    # 5. 電子製造集團
     add_exp_item(
         doc,
         role="資訊部經理 / 數位轉型負責人",
-        group_note="光男集團 / 峰晨集團 – 艾鉅電腦 (總部在台中，並在台北、深圳、上海、張家港都設有據點) 上市櫃公司",
+        group_note="電子製造集團 / 峰晨集團 – 艾鉅電腦 (總部在台中，並在台北、深圳、上海、張家港都設有據點) 上市櫃公司",
         company_line="零售通路、供應鏈物流與科技服務集團 | 台灣 與 中國大陸",
         period="2011.07 – 2014.04",
         desc="於零售與流通集團併購期間，主導企業核心系統整合、商業數據治理與數位轉型推動。",
@@ -798,11 +798,11 @@ def build_zh_docx():
         labels=zh_labels
     )
 
-    # 6. Borland
+    # 6. 美商企業軟體公司
     add_exp_item(
         doc,
         role="資訊部經理 / IT Manager",
-        group_note="美商寶藍 (Borland Taiwan) 跨國外商公司",
+        group_note="美商寶藍 (美商企業軟體公司 Taiwan) 跨國外商公司",
         company_line="跨國軟體與生命週期管理外商集團 | 台灣 與 中國大陸",
         period="2008.03 – 2011.06",
         desc="為台灣與中國大陸研發及營運團隊建構跨國 IT 協作平台、高可用企業系統、基礎架構服務與數據保護機制。",
@@ -815,11 +815,11 @@ def build_zh_docx():
         labels=zh_labels
     )
 
-    # 7. Sybase
+    # 7. 美商資料庫軟體公司
     add_exp_item(
         doc,
         role="資訊部經理 / IT Manager",
-        group_note="美商賽貝斯 (Sybase) 跨國外商公司",
+        group_note="美商美商資料庫軟體公司 (美商資料庫軟體公司) 跨國外商公司",
         company_line="跨國頂級資料庫與企業軟體外商集團 | 亞太區",
         period="2002.08 – 2008.02",
         desc="主導亞太區資料中心整併、基礎架構標準化、高可用資料庫架構、區域 IT 維運，並為電信與金融級客戶提供關鍵任務技術支援。",
@@ -849,13 +849,13 @@ def build_zh_docx():
 
     add_heading_1(doc, "正規學術學位 (Academic Education)", east_asia="Microsoft JhengHei")
     edu_list_zh = [
-        ("資訊科技管理 博士 (Ph.D. in IT Management)", "朝陽科技大學 資訊科技管理研究所 (College of Informatics)\n2009.09 – 2013.06", "研究領域：資訊安全治理、雲端安全、AI 治理、數據治理、軟體工程、DevSecOps 與企業數位轉型戰略。"),
-        ("資訊科學 碩士 (Master of Science in Information Science)", "國立中興大學 資訊科學與工程研究所\n2004.09 – 2006.06", "專注領域：現代密碼學 (Modern Cryptography)、資料探勘、數據治理、軟體工程、系統分析與企業資訊系統架構。"),
-        ("資訊科學與工程 學士 (Bachelor of Computer Science)", "國立中興大學 資訊科學與工程學系\n2000.09 – 2004.06", "專注領域：軟體開發生命週期 (SDLC)、軟體工程、系統分析、企業架構與應用程式開發。")
+        ("資訊科技管理 博士 (Ph.D. in IT Management)", "資訊科技管理博士 (College of Informatics)\n2009.09 – 2013.06", "研究領域：資訊安全治理、雲端安全、AI 治理、數據治理、軟體工程、DevSecOps 與企業數位轉型戰略。"),
+        ("資訊科學 碩士 (Master of Science in Information Science)", "資訊科學碩士 資訊科學與工程研究所\n2004.09 – 2006.06", "專注領域：現代密碼學 (Modern Cryptography)、資料探勘、數據治理、軟體工程、系統分析與企業資訊系統架構。"),
+        ("資訊科學與工程 學士 (Bachelor of Computer Science)", "資訊科學碩士 資訊科學與工程學系\n2000.09 – 2004.06", "專注領域：軟體開發生命週期 (SDLC)、軟體工程、系統分析、企業架構與應用程式開發。")
     ]
     for d, s, desc in edu_list_zh:
         add_subheading(doc, d, size=Pt(10.5), east_asia="Microsoft JhengHei")
-        p = doc.add_paragraph()
+        p = doc.add_paragraph
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(1)
         p.paragraph_format.keep_with_next = True
@@ -869,7 +869,7 @@ def build_zh_docx():
     add_media_entry(doc, "MongoDB.local Taipei Keynote 大會主講《運用 MongoDB Atlas 建構全球規模遊戲資料管理平台》", "MongoDB 原廠大會 (Taipei) | 2024.09", "擔任 Keynote 主講人，公開發表全球跨區高可用資料架構，闡述如何藉由 MongoDB Atlas 全託管雲端資料庫兼具高擴展與 99.995% 高可用性，支撐全球百萬玩家跨區即時對弈與高併發讀寫需求。", url="https://www.ithome.com.tw/pr/163534", image_filename="2024_MongoDB02.jpg", img_width=Inches(3.4), east_asia="Microsoft JhengHei", url_label="🔗 查證佐證出處 / URL：")
     add_media_entry(doc, "CIO Taiwan 價值學院第十七屆大會 Keynote 演講《洞見機遇-雲端管理與實務》", "CIO Taiwan 價值學院 (Taipei) | 2024.05", "受邀擔任 Keynote 主講人，向與會上市櫃企業 CIO 與 CISO 分享多雲資源治理、安全合規與 FinOps 實務落地心法，探討雲端現代化治理與架構韌性。", url="https://www.cio.com.tw/events/value-index-2/", image_filename="問題比答案重要.png", img_width=Inches(3.2), east_asia="Microsoft JhengHei", url_label="🔗 查證佐證出處 / URL：")
     add_media_entry(doc, "行政院人事行政總處 e等公務園+學習平臺《洞見機遇-雲端管理與實務》大師講座數位課程", "行政院人事行政總處 e等公務園數位學習平台 | 2024.06", "受邀為行政院公務同仁錄製《洞見機遇-雲端管理與實務》大師講座數位課程，推廣公部門雲端轉型、資安韌性與現代化資訊治理思維，列入國家公務員數位學習專屬教材。", url="https://elearn.hrd.gov.tw/info/10042804", image_filename="e等公務園__洞見機遇-雲端管理與實務01.png", img_width=Inches(3.0), east_asia="Microsoft JhengHei", url_label="🔗 查證佐證出處 / URL：")
-    add_media_entry(doc, "Google Cloud 官方全球客戶成功案例影音專訪 (GameSparcs APAC Customer Success Story)", "Google Cloud APAC 官方專訪 (YouTube) | 2024.03", "接受 Google Cloud 官方採訪，深入解析如何運用 GKE 多雲架構與自動擴縮容技術，支撐全球百萬級高併發手遊連線營運，創下 100% Zero Outage 零停機紀錄。", url="https://youtu.be/_kTZSZ_0lNE?si=CT2lo8c4IF0zI1Ki", east_asia="Microsoft JhengHei", url_label="🔗 官方影片連結：")
+    add_media_entry(doc, "Google Cloud 官方全球客戶成功案例影音專訪 (線上遊戲平台集團 APAC Customer Success Story)", "Google Cloud APAC 官方專訪 (YouTube) | 2024.03", "接受 Google Cloud 官方採訪，深入解析如何運用 GKE 多雲架構與自動擴縮容技術，支撐全球百萬級高併發手遊連線營運，創下 100% Zero Outage 零停機紀錄。", url="https://youtu.be/_kTZSZ_0lNE?si=CT2lo8c4IF0zI1Ki", east_asia="Microsoft JhengHei", url_label="🔗 官方影片連結：")
 
     add_subheading(doc, "2. 國際期刊論文與國家學術典藏", size=Pt(11), east_asia="Microsoft JhengHei")
     add_media_entry(doc, "Springer SCI 國際頂級期刊論文：Reversible secret-image sharing with high visual quality", "Multimedia Tools and Applications (Springer Nature, Vol. 74, Pages 10603–10626) | 2014.06", "共同作者：Ching-Chiuan Lin, Lun-Hao Liao (廖倫豪), Kuo-Feng Hwang, Shih-Chieh Chen。本論文提出基於高視覺品質陰影圖像之可逆秘密影像共享技術，在密碼學與資安影像傳輸領域具高度學術影響力。", url="https://link.springer.com/article/10.1007/s11042-012-1190-1", east_asia="Microsoft JhengHei", url_label="🔗 DOI 永久出版品連結：")
@@ -877,29 +877,29 @@ def build_zh_docx():
     add_media_entry(doc, "國家圖書館博碩士學位論文法定典藏《整合系統的商業自助式入口網站植基於調適性服務導向架構資訊科技治理之研究》", "國家圖書館臺灣博碩士論文知識加值系統 (典藏代碼: 106IKTC0183002) | 2014.10", "博士論文研究：結合 ITIL V3 與 SOA 服務導向架構建立企業級自助式入口網站 IT 治理模型，並於國家圖書館永久法定典藏，擔任學術研究指導學者典藏代碼 106IKTC0183002。", url="https://ndltd.ncl.edu.tw/", east_asia="Microsoft JhengHei", url_label="🔗 國圖學術系統：")
 
     add_subheading(doc, "3. 主流科技媒體實名專訪與專題報導", size=Pt(11), east_asia="Microsoft JhengHei")
-    add_media_entry(doc, "CIO Taiwan 官方專訪《【專訪】隆中網絡 GameSparcs IT Director Howard Liao | 善用公有雲服務 搶攻全球遊戲商機》", "CIO Taiwan 雜誌 (採訪／施鑫澤‧文／林裕洋‧刊期／2024.05) | 2024.05", "CIO Taiwan 總編輯專題專訪，實名刊登 Howard Liao, PhD 廖博士之多雲架構佈局，深入剖析採用多雲網路 (MCN) 與 Kubernetes 原生架構橫跨公有雲與邊緣運算，強化全球發行競爭力與 FinOps 降本 30%。", url="https://www.cio.com.tw/interview-howard-liao-online-gamesparcs-it-director/", image_filename="2024_CIO報導.png", img_width=Inches(3.0), east_asia="Microsoft JhengHei", url_label="🔗 媒體報導連結：")
-    add_media_entry(doc, "iThome 電腦報專題企劃《【iThome 專題企劃】隆中網絡運用 MongoDB Atlas 建構遊戲資料管理平台，打造全方位休閒娛樂平台》", "iThome 電腦報官方專題企劃 | 2024.09", "技術專題企劃實名專訪廖倫豪博士，闡述以 MongoDB Atlas 建置多區域即時數據中台，兼具 99.995% 高可用性與高擴展性，成功支撐全球跨區高併發讀寫需求。", url="https://www.ithome.com.tw/pr/163534", image_filename="IThome_MangoDB.png", img_width=Inches(3.2), east_asia="Microsoft JhengHei", url_label="🔗 媒體報導連結：")
-    add_media_entry(doc, "DIGITIMES 科技網報導：MongoDB 8.0 問世，助企業接軌生成式 AI (隆中網絡等企業案例)", "DIGITIMES 科技網 | 2024.09", "DIGITIMES 深度報導 MongoDB 8.0 發表會，實名收錄隆中網絡技術團隊架構分享與 AI 數據治理之成功應用案例。", url="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000704377_KI14VVDK6CQ8TB8OXC3GJ", east_asia="Microsoft JhengHei", url_label="🔗 媒體報導連結：")
+    add_media_entry(doc, "CIO Taiwan 官方專訪《【專訪】上市櫃網路平台集團 線上遊戲平台集團 IT Director Howard Liao | 善用公有雲服務 搶攻全球遊戲商機》", "CIO Taiwan 雜誌 (採訪／施鑫澤‧文／林裕洋‧刊期／2024.05) | 2024.05", "CIO Taiwan 總編輯專題專訪，實名刊登 Howard Liao, PhD 廖博士之多雲架構佈局，深入剖析採用多雲網路 (MCN) 與 Kubernetes 原生架構橫跨公有雲與邊緣運算，強化全球發行競爭力與 FinOps 降本 30%。", url="https://www.cio.com.tw/interview-howard-liao-online-gamesparcs-it-director/", image_filename="2024_CIO報導.png", img_width=Inches(3.0), east_asia="Microsoft JhengHei", url_label="🔗 媒體報導連結：")
+    add_media_entry(doc, "iThome 電腦報專題企劃《【iThome 專題企劃】上市櫃網路平台集團運用 MongoDB Atlas 建構遊戲資料管理平台，打造全方位休閒娛樂平台》", "iThome 電腦報官方專題企劃 | 2024.09", "技術專題企劃實名專訪廖倫豪博士，闡述以 MongoDB Atlas 建置多區域即時數據中台，兼具 99.995% 高可用性與高擴展性，成功支撐全球跨區高併發讀寫需求。", url="https://www.ithome.com.tw/pr/163534", image_filename="IThome_MangoDB.png", img_width=Inches(3.2), east_asia="Microsoft JhengHei", url_label="🔗 媒體報導連結：")
+    add_media_entry(doc, "DIGITIMES 科技網報導：MongoDB 8.0 問世，助企業接軌生成式 AI (上市櫃網路平台集團等企業案例)", "DIGITIMES 科技網 | 2024.09", "DIGITIMES 深度報導 MongoDB 8.0 發表會，實名收錄上市櫃網路平台集團技術團隊架構分享與 AI 數據治理之成功應用案例。", url="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000704377_KI14VVDK6CQ8TB8OXC3GJ", east_asia="Microsoft JhengHei", url_label="🔗 媒體報導連結：")
 
     add_subheading(doc, "4. 業界獲獎榮譽與社會公益責任 (CSR)", size=Pt(11), east_asia="Microsoft JhengHei")
     add_bullet(doc, "雲端架構卓越獎 (Cloud Architecture Excellence Award) — 表彰 GKE 多雲架構、高可用性、營運韌性與 FinOps 降本 30% 之卓越成效。", bold_prefix_colon=False, east_asia="Microsoft JhengHei")
     add_bullet(doc, "受邀擔任資安高峰會 (Cybersecurity Summit) Keynote 主講人，分享混合雲資安、零信任架構、ISO 27001、ISO/IEC 42001 與營運韌性實務。", bold_prefix_colon=False, east_asia="Microsoft JhengHei")
     add_bullet(doc, "受邀於 CIO 價值學院及技術社群分享多雲治理、AI 治理、企業數位轉型與資安戰略。", bold_prefix_colon=False, east_asia="Microsoft JhengHei")
-    add_media_entry(doc, "財團法人康善基金會 (Cancer NoNo Foundation) 董事 兼 資訊長 (CIO)", "財團法人康善基金會 (CSR 永續公益) | 2022 – 至今", "擔任基金會董事兼資訊長，推動兒童健康飲食教育、便當童話劇、數位公益與醫療資訊安全系統整合，落實企業社會責任 (CSR) 與數位治理。", url="https://www.cancer-nono.org.tw/web/about/page.php?lang=zh_tw&scid=7&sid=5", east_asia="Microsoft JhengHei", url_label="🔗 基金會官方連結：")
+    add_media_entry(doc, "財團法人公益基金會 (Public Welfare Foundation) 董事 兼 資訊長 (CIO)", "財團法人公益基金會 (CSR 永續公益) | 2022 – 至今", "擔任基金會董事兼資訊長，推動兒童健康飲食教育、便當童話劇、數位公益與醫療資訊安全系統整合，落實企業社會責任 (CSR) 與數位治理。", url="https://www.cancer-nono.org.tw/web/about/page.php?lang=zh_tw&scid=7&sid=5", east_asia="Microsoft JhengHei", url_label="🔗 基金會官方連結：")
 
     out_file = os.path.join(target_dir, "Howard_Liao_CISO_Resume_ZH.docx")
     doc.save(out_file)
     print(f"Generated: {out_file}")
 
 # 3. GENERATE JAPANESE (Howard_Liao_CISO_Resume_JA.docx)
-def build_ja_docx():
-    doc = create_base_doc()
+def build_ja_docx:
+    doc = create_base_doc
     add_header(
         doc,
         name_text="廖倫豪 博士 (Howard Liao, Ph.D.)",
         title_text="グループ最高情報セキュリティ責任者 (Group CISO)",
         subtitle_text="グローバルサイバーセキュリティ・デジタルトラスト・レジリエンス統括 (取締役会・CEO向け 職務経歴書)",
-        contact_text1="台湾 (グローバル拠点対応可能)  |  電話番号：+886-975-323161  |  Eメール：Liao.Howard@gmail.com",
+        contact_text1="台湾 (グローバル拠点対応可能)  |  電話番号：  |  Eメール：Liao.Howard@gmail.com",
         contact_text2="LinkedIn：linkedin.com/in/howardliao78  |  ポートフォリオ：https://howardliao.github.io/Howard_CISO/",
         east_asia="Meiryo"
     )
@@ -980,7 +980,7 @@ def build_ja_docx():
     add_exp_item(
         doc,
         role="副社長 兼 グループセキュリティ・DX統括 (Vice President)",
-        group_note="(高雄・上海・台北 / 盛欣・盛碁ネットワーク / 中国Poker City / 台北Finger International) 上場関連グループ",
+        group_note="(高雄・上海・台北 / 線上遊戲平台集團・盛碁ネットワーク / 中国Poker City / 台北Finger International) 上場関連グループ",
         company_line="多国籍インターネット・デジタルプラットフォームグループ | 台湾・海外拠点",
         period="2025年5月 – 現在",
         desc="CISOレベルの役割として、複数事業部門および海外拠点におけるグループ全体のサイバーセキュリティ戦略、マルチクラウド統治、レジリエンス、AIガバナンスを統括。",
@@ -1005,11 +1005,11 @@ def build_ja_docx():
         labels=ja_labels
     )
 
-    # 2. GameSparcs
+    # 2. 線上遊戲平台集團
     add_exp_item(
         doc,
         role="IT Director (情報技術統括部長)",
-        group_note="Longzhong Network Co., Ltd. / GameSparcs (台中本社、台北・ロサンゼルス・シドニー・マルタ・杭州・成都拠点 / 台湾上場企業)",
+        group_note="Listed Online Platform Group Co., Ltd. / 線上遊戲平台集團 (台中本社、台北・ロサンゼルス・シドニー・マルタ・杭州・成都拠点 / 台湾上場企業)",
         company_line="グローバルオンラインゲーム・エンターテインメントプラットフォーム上場企業 | 台中, 台湾",
         period="2022年9月 – 2025年4月",
         desc="世界数百万のユーザーを支える上場プラットフォームにおいて、グローバルクラウドアーキテクチャ、セキュリティ統治、プラットフォーム復原力、DevOps生産性、高可用性運用を主導。",
@@ -1034,11 +1034,11 @@ def build_ja_docx():
         labels=ja_labels
     )
 
-    # 3. Hongen
+    # 3. Electronics Manufacturing Group
     add_exp_item(
         doc,
         role="IT Director (情報システム責任者)",
-        group_note="Hongen Technology (深セン本社、新竹・杭州・成都拠点 / 泓晏科技)",
+        group_note="Electronics Manufacturing Group Technology (深セン本社、新竹・杭州・成都拠点 / 電子製造集團)",
         company_line="電子機器製造 & ハイテクサービス企業 | 台湾・中国",
         period="2018年3月 – 2022年8月",
         desc="台湾および中国本土の複数拠点にまたがる企業IT、セキュリティ、データガバナンス、DX、工場インフラ運用を統括。",
@@ -1062,11 +1062,11 @@ def build_ja_docx():
         labels=ja_labels
     )
 
-    # 4. HyWeb
+    # 4. Enterprise Software Company
     add_exp_item(
         doc,
         role="IT Manager (IT部門マネージャー)",
-        group_note="HyWeb Technology Co., Ltd. (新竹本社、台北・台中・高雄・タイ・北京拠点 / 台湾上場企業)",
+        group_note="Enterprise Software Company Co., Ltd. (新竹本社、台北・台中・高雄・タイ・北京拠点 / 台湾上場企業)",
         company_line="上場大手ITサービス企業 | 台湾・中国・タイ",
         period="2014年5月 – 2018年2月",
         desc="台北、新竹、台中、北京、タイ拠点における地域IT運用、ITSMサービス管理、データセンター戦略、クロスボーダー技術支援を統括。",
@@ -1084,11 +1084,11 @@ def build_ja_docx():
         labels=ja_labels
     )
 
-    # 5. Kuang Nan
+    # 5. Electronics Manufacturing Group
     add_exp_item(
         doc,
         role="IT Manager / DX推進責任者",
-        group_note="Kuang Nan Group / Fengchen Group – Aiju Computer (台中本社、台北・深セン・上海・張家港拠点 / 上場企業)",
+        group_note="Electronics Manufacturing Group Group / Fengchen Group – Aiju Computer (台中本社、台北・深セン・上海・張家港拠点 / 上場企業)",
         company_line="小売・流通・サプライチェーン & ITサービスグループ | 台湾・中国",
         period="2011年7月 – 2014年4月",
         desc="M&A局面における基幹システム統合、ビジネスデータガバナンス、全社デジタル変革を主導。",
@@ -1105,11 +1105,11 @@ def build_ja_docx():
         labels=ja_labels
     )
 
-    # 6. Borland
+    # 6. 美商企業軟體公司
     add_exp_item(
         doc,
         role="IT Manager",
-        group_note="Borland Taiwan (米商ポーランド)",
+        group_note="美商企業軟體公司 Taiwan (米商ポーランド)",
         company_line="世界的ソフトウェア & アプリケーション開発ベンダー | 台湾・中国",
         period="2008年3月 – 2011年6月",
         desc="台湾・中国のR&Dおよび事業組織向けに、越境IT協調基盤、高可用性基幹システム、データ保護環境を構築。",
@@ -1123,11 +1123,11 @@ def build_ja_docx():
         labels=ja_labels
     )
 
-    # 7. Sybase
+    # 7. 美商資料庫軟體公司
     add_exp_item(
         doc,
         role="IT Manager",
-        group_note="Sybase (米商サイベース)",
+        group_note="美商資料庫軟體公司 (米商サイベース)",
         company_line="世界的データベース & エンタープライズソフトウェアベンダー | アジア太平洋",
         period="2002年8月 – 2008年2月",
         desc="アジア太平洋地域のデータセンター統合、インフラ標準化、高可用性DB運用、通信・金融顧客向けミッションクリティカル支援を統括。",
@@ -1158,13 +1158,13 @@ def build_ja_docx():
 
     add_heading_1(doc, "学歴・学位 (Academic Education)", east_asia="Meiryo")
     edu_list_ja = [
-        ("情報技術管理 博士 (Ph.D. in IT Management)", "朝陽科技大学 情報技術管理研究所 (College of Informatics)\n2009年9月 – 2013年6月", "研究分野：サイバーセキュリティ統治、クラウドセキュリティ、AIガバナンス、データガバナンス、ソフトウェア工学、DevSecOps、DX戦略。"),
+        ("情報技術管理 博士 (Ph.D. in IT Management)", "資訊科技管理博士科技大学 情報技術管理研究所 (College of Informatics)\n2009年9月 – 2013年6月", "研究分野：サイバーセキュリティ統治、クラウドセキュリティ、AIガバナンス、データガバナンス、ソフトウェア工学、DevSecOps、DX戦略。"),
         ("情報科学 修士 (Master of Science in Information Science)", "国立中興大学 情報科学工学研究所\n2004年9月 – 2006年6月", "研究分野：現代暗号学 (Modern Cryptography)、データマイニング、データ統治、ソフトウェア工学、システム分析、企業システム設計。"),
         ("情報科学工学 学士 (Bachelor of Computer Science)", "国立中興大学 情報科学工学科\n2000年9月 – 2004年6月", "専攻分野：ソフトウェア開発ライフサイクル(SDLC)、ソフトウェア工学、システム分析、エンタープライズアーキテクチャ。")
     ]
     for d, s, desc in edu_list_ja:
         add_subheading(doc, d, size=Pt(10.5), east_asia="Meiryo")
-        p = doc.add_paragraph()
+        p = doc.add_paragraph
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(1)
         p.paragraph_format.keep_with_next = True
@@ -1188,20 +1188,20 @@ def build_ja_docx():
     add_subheading(doc, "3. メディア取材・報道実績", size=Pt(11), east_asia="Meiryo")
     add_media_entry(doc, "CIO Taiwan 誌 カバー特集 実名独占インタビュー", "CIO Taiwan 誌 (編集長インタビュー / 2024.05刊期) | 2024年5月", "編集長による特別インタビュー。マルチクラウドネットワーキング(MCN)、Kubernetesネイティブ設計、FinOpsによる30%コスト削減戦略を実名公開。", url="https://www.cio.com.tw/interview-howard-liao-online-gamesparcs-it-director/", image_filename="2024_CIO報導.png", img_width=Inches(3.0), east_asia="Meiryo", url_label="🔗 取材記事URL：")
     add_media_entry(doc, "iThome コンピュータ報 専門企画 実名特集", "iThome コンピュータ報 専門企画 | 2024年9月", "技術特集取材において、99.995%の可用性を誇るMongoDB Atlasマルチリージョンリアルタイムデータハブの設計思想を解説。", url="https://www.ithome.com.tw/pr/163534", image_filename="IThome_MangoDB.png", img_width=Inches(3.2), east_asia="Meiryo", url_label="🔗 特集記事URL：")
-    add_media_entry(doc, "DIGITIMES 科技網 報道: MongoDB 8.0 発表", "DIGITIMES 科技網 | 2024年9月", "MongoDB 8.0発表会報道において、GameSparcsのAIデータ基盤および高並行処理アーキテクチャ事例が紹介。", url="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000704377_KI14VVDK6CQ8TB8OXC3GJ", east_asia="Meiryo", url_label="🔗 報道URL：")
+    add_media_entry(doc, "DIGITIMES 科技網 報道: MongoDB 8.0 発表", "DIGITIMES 科技網 | 2024年9月", "MongoDB 8.0発表会報道において、線上遊戲平台集團のAIデータ基盤および高並行処理アーキテクチャ事例が紹介。", url="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000704377_KI14VVDK6CQ8TB8OXC3GJ", east_asia="Meiryo", url_label="🔗 報道URL：")
 
     add_subheading(doc, "4. 受賞歴 & 企業の社会的責任 (CSR)", size=Pt(11), east_asia="Meiryo")
     add_bullet(doc, "クラウドアーキテクチャ卓越賞 (Cloud Architecture Excellence Award) — 百万人規模のトラフィックを支え、100% Zero Outageと約30%のクラウドコスト削減を両立した功績により受賞。", bold_prefix_colon=False, east_asia="Meiryo")
     add_bullet(doc, "サイバーセキュリティサミットにて基調講演スピーカーを務め、ハイブリッドクラウド、ゼロトラスト、ISO 27001、ISO 42001の実践を共有。", bold_prefix_colon=False, east_asia="Meiryo")
     add_bullet(doc, "CIOアカデミーおよび技術コミュニティにてマルチクラウド統治、AIガバナンス、DX戦略を講演。", bold_prefix_colon=False, east_asia="Meiryo")
-    add_media_entry(doc, "財団法人康善基金会 (Cancer NoNo Foundation) 理事 兼 CIO", "財団法人康善基金会 (CSR活動) | 2022年 – 現在", "理事兼CIOとして、子どもの健康的な食育啓発、医療情報システムのセキュア連携、デジタル公益活動を推進し、企業の社会的責任(CSR)を実践。", url="https://www.cancer-nono.org.tw/web/about/page.php?lang=zh_tw&scid=7&sid=5", east_asia="Meiryo", url_label="🔗 基金会公式URL：")
+    add_media_entry(doc, "財団法人公益基金會基金会 (Public Welfare Foundation) 理事 兼 CIO", "財団法人公益基金會基金会 (CSR活動) | 2022年 – 現在", "理事兼CIOとして、子どもの健康的な食育啓発、医療情報システムのセキュア連携、デジタル公益活動を推進し、企業の社会的責任(CSR)を実践。", url="https://www.cancer-nono.org.tw/web/about/page.php?lang=zh_tw&scid=7&sid=5", east_asia="Meiryo", url_label="🔗 基金会公式URL：")
 
     out_file = os.path.join(target_dir, "Howard_Liao_CISO_Resume_JA.docx")
     doc.save(out_file)
     print(f"Generated: {out_file}")
 
 if __name__ == "__main__":
-    build_en_docx()
-    build_zh_docx()
-    build_ja_docx()
+    build_en_docx
+    build_zh_docx
+    build_ja_docx
     print("All 3 trilingual resumes successfully built!")

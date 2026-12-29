@@ -60,12 +60,12 @@ self.addEventListener('install', (event) => {
       return cache.addAll(ASSETS_TO_CACHE).catch(err => console.warn('Cache partial failure', err));
     })
   );
-  self.skipWaiting();
+  self.skipWaiting;
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keyList) => {
+    caches.keys.then((keyList) => {
       return Promise.all(
         keyList.map((key) => {
           if (key !== CACHE_NAME) {
@@ -76,7 +76,7 @@ self.addEventListener('activate', (event) => {
       );
     })
   );
-  self.clients.claim();
+  self.clients.claim;
 });
 
 self.addEventListener('fetch', (event) => {
@@ -90,12 +90,12 @@ self.addEventListener('fetch', (event) => {
         if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
           return networkResponse;
         }
-        const responseToCache = networkResponse.clone();
+        const responseToCache = networkResponse.clone;
         caches.open(CACHE_NAME).then((cache) => {
           cache.put(event.request, responseToCache);
         });
         return networkResponse;
-      }).catch(() => {
+      }).catch( => {
         // Fallback for offline if not found
         if (event.request.headers.get('accept').includes('text/html')) {
           return caches.match('./index.html');

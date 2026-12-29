@@ -3,18 +3,12 @@ import re
 target_file = "/Users/howardliao/Desktop/Howard/Howard_CISO/index.html"
 
 with open(target_file, "r", encoding="utf-8") as f:
-    html = f.read()
+    html = f.read
 
 # Update navbar download button with ID
 html = html.replace(
-    '<a href="Howard_Liao_CISO_Resume.docx" download="Howard_Liao_CISO_Resume.docx" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-cyan-600 to-blue-600',
-    '<a id="nav-download-btn" href="Howard_Liao_CISO_Resume_EN.docx" download="Howard_Liao_CISO_Resume_EN.docx" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-cyan-600 to-blue-600'
-)
-
-# Update hero action download button with ID
-html = html.replace(
-    '<a href="Howard_Liao_CISO_Resume.docx" download="Howard_Liao_CISO_Resume.docx" class="px-5 py-2.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 text-sm font-semibold transition-all flex items-center gap-2">\n                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>\n                📥 1-Click .DOCX\n              </a>',
-    '<a id="hero-download-btn" href="Howard_Liao_CISO_Resume_EN.docx" download="Howard_Liao_CISO_Resume_EN.docx" class="px-5 py-2.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 text-sm font-semibold transition-all flex items-center gap-2 shadow-sm">\n                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>\n                <span id="hero-download-text">📥 Download English .DOCX</span>\n              </a>'
+    '',
+    ''
 )
 
 # Add a dedicated Trilingual Download Section right above footer or under Hero
@@ -38,18 +32,9 @@ trilingual_download_box = """
 
         <!-- 3 Quick Download Buttons -->
         <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs font-semibold">
-          <a href="Howard_Liao_CISO_Resume_ZH.docx" download="Howard_Liao_CISO_Resume_ZH.docx" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-cyan-600 text-slate-200 hover:text-white border border-slate-700 hover:border-cyan-500 transition-all flex items-center gap-2 shadow-md">
-            <span>🇹🇼</span>
-            <span>繁體中文版 (.docx)</span>
-          </a>
-          <a href="Howard_Liao_CISO_Resume_EN.docx" download="Howard_Liao_CISO_Resume_EN.docx" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-cyan-600 text-slate-200 hover:text-white border border-slate-700 hover:border-cyan-500 transition-all flex items-center gap-2 shadow-md">
-            <span>🇬🇧</span>
-            <span>English Version (.docx)</span>
-          </a>
-          <a href="Howard_Liao_CISO_Resume_JA.docx" download="Howard_Liao_CISO_Resume_JA.docx" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-cyan-600 text-slate-200 hover:text-white border border-slate-700 hover:border-cyan-500 transition-all flex items-center gap-2 shadow-md">
-            <span>🇯🇵</span>
-            <span>日本語版 (.docx)</span>
-          </a>
+          
+          
+          
         </div>
       </div>
     </section>

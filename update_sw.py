@@ -1,7 +1,7 @@
 target_file = "/Users/howardliao/Desktop/Howard/Howard_CISO/sw.js"
 
 with open(target_file, "r", encoding="utf-8") as f:
-    sw = f.read()
+    sw = f.read
 
 sw = sw.replace(
     "'./Howard_Liao_CISO_Resume.docx',",
